@@ -89,9 +89,9 @@ export const projects = [
     id: "tindaflow",
     name: "TindaFlow",
     summary:
-      "A point-of-sale, inventory and customer credit (utang) system for Filipino sari-sari stores, used by a real store.",
+      "A point-of-sale, inventory and customer credit (utang) system for Filipino sari-sari stores. Built solo and used by a real store.",
     details:
-      "A sari-sari store has to track more than sales: who owes what, which items are running out, and who was at the counter. TindaFlow keeps all of it in one place. Owners see sales, estimated profit and stock, while cashiers get their own sign-in with only the tools they need. Sales made without internet are saved on the device and uploaded later. To look around without an account, choose “Try the demo” on the site.",
+      "A sari-sari store has to track more than sales: who owes what, which items are running out, and who was at the counter. TindaFlow keeps all of it in one place. Owners see sales, estimated profit and stock, while cashiers get their own sign-in with only the tools they need. Sales made without internet are saved on the device and uploaded later. I built every part of it myself, from the interface to the database. To look around without an account, choose “Try the demo” on the site.",
     stack: [
       "React",
       "Tailwind CSS",

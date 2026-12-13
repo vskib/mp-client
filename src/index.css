@@ -236,25 +236,6 @@ section[id] {
   transform: translateY(1rem) scale(0.98);
 }
 
-/* Form feedback */
-@keyframes nudge {
-  25% {
-    transform: translateX(-4px);
-  }
-  50% {
-    transform: translateX(4px);
-  }
-  75% {
-    transform: translateX(-2px);
-  }
-}
-.nudge {
-  animation: nudge 0.3s ease-in-out;
-}
-.pop {
-  animation: rise 0.5s var(--ease-out);
-}
-
 /* In the components layer so utilities such as "hidden" can override it. */
 @layer components {
   .btn {

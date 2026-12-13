@@ -8,5 +8,4 @@ export default defineConfig({
     // The resume button shows only when public/resume.pdf exists.
     __HAS_RESUME__: existsSync(new URL("./public/resume.pdf", import.meta.url)),
   },
-  server: { proxy: { "/api": "http://localhost:5000" } },
 });
