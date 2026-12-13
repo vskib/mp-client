@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks, profile } from "../data/portfolio";
 import useActiveSection from "../hooks/useActiveSection";
@@ -8,6 +8,21 @@ const ids = navLinks.map((l) => l.href.slice(1));
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(ids);
+
+  // Underline that slides to the active link.
+  const linksRef = useRef(null);
+  const [bar, setBar] = useState(null);
+  useEffect(() => {
+    const box = linksRef.current;
+    const measure = () => {
+      const el = box.querySelector(`[href="#${active}"]`);
+      if (el?.offsetWidth) setBar({ x: el.offsetLeft, w: el.offsetWidth });
+    };
+    measure();
+    const ro = new ResizeObserver(measure); // breakpoints and late web fonts
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [active]);
 
   const link = (l) => (
     <a
@@ -26,6 +41,10 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-[3vw] pt-[1rem]">
+      <div
+        aria-hidden
+        className="scroll-progress absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-brand to-brand2"
+      />
       <nav
         aria-label="Main"
         className="mx-auto max-w-[75rem] w-[100%] rounded-full border-[1px] border-line bg-bg/80 backdrop-blur-md px-[1.25rem] py-[0.6rem] flex items-center justify-between"
@@ -40,8 +59,18 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-[2rem]">
+        <div
+          ref={linksRef}
+          className="relative hidden md:flex items-center gap-[2rem]"
+        >
           {navLinks.map(link)}
+          {bar && (
+            <span
+              aria-hidden
+              className="absolute left-0 -bottom-[0.35rem] h-[2px] w-[1px] origin-left bg-brand transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(${bar.x}px) scaleX(${bar.w})` }}
+            />
+          )}
         </div>
 
         <a
@@ -68,8 +97,8 @@ export default function Navbar() {
         id="mobile-menu"
         className={`md:hidden mx-auto mt-[0.5rem] w-[100%] max-w-[75rem] overflow-hidden rounded-[1.5rem] border-[1px] border-line bg-bg2/95 backdrop-blur-md transition-all duration-300 ${
           open
-            ? "max-h-[28rem] opacity-100"
-            : "max-h-0 opacity-0 border-transparent"
+            ? "visible max-h-[28rem] opacity-100"
+            : "invisible max-h-0 opacity-0 border-transparent"
         }`}
       >
         <div className="flex flex-col gap-[1.25rem] p-[1.5rem]">

@@ -14,19 +14,249 @@ section[id] {
   outline: 2px solid #ff8c42;
   outline-offset: 3px;
 }
-.reveal {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+
+/* ---------- Motion ----------
+   Keyframes only define the starting state ("from"), so once an entrance ends
+   the element is back to its normal styles and hover effects still work. */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
-.reveal.in {
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes unmask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(45%);
+  }
+  to {
+    clip-path: inset(0 0 -15% 0);
+  }
+}
+
+/* Scroll entrance: see hooks/useReveal.js */
+.rise {
+  opacity: 0;
+}
+.rise.in {
   opacity: 1;
+  animation: rise 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Page-load entrance (hero, navbar) */
+.enter {
+  animation: rise 0.9s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.enter-name {
+  animation: unmask 1s var(--ease-out) backwards 120ms;
+}
+
+/* Reading progress. Browsers without scroll timelines simply don't show it. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Portrait flash: see components/Portrait.jsx */
+.portrait {
+  --flash-x: 68.3%;
+  --flash-y: 56.2%;
+}
+.portrait-expose {
+  animation: expose 2s ease-out backwards;
+}
+@keyframes expose {
+  0%,
+  35% {
+    filter: brightness(0.18);
+  }
+  40% {
+    filter: brightness(1.7);
+  }
+}
+.flash-wash,
+.flash-burst,
+.flash-streak {
+  position: absolute;
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: 0.9s ease-out backwards;
+}
+.flash-first > * {
+  animation-delay: 0.7s;
+}
+.flash-wash {
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at var(--flash-x) var(--flash-y),
+    #fff,
+    rgba(255, 176, 120, 0.5) 45%,
+    transparent 85%
+  );
+  animation-name: wash;
+}
+.flash-burst {
+  left: var(--flash-x);
+  top: var(--flash-y);
+  width: 80%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    #fff 0 6%,
+    rgba(255, 140, 66, 0.55) 22%,
+    transparent 65%
+  );
+  animation-name: burst;
+}
+.flash-streak {
+  left: var(--flash-x);
+  top: var(--flash-y);
+  width: 130%;
+  height: 3px;
+  translate: -50% -50%;
+  rotate: -8deg;
+  background: linear-gradient(90deg, transparent, #fff 50%, transparent);
+  animation-name: streak;
+}
+.flash-streak-2 {
+  width: 70%;
+  rotate: 62deg;
+}
+@keyframes wash {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes streak {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  12% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+}
+
+/* Education timeline draws downward */
+.timeline::before {
+  content: "";
+  @apply absolute left-0 inset-y-0 w-[1px] bg-gradient-to-b from-brand to-line;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.4s var(--ease-out);
+}
+.timeline.in::before {
   transform: none;
 }
+
+/* Terminal caret */
+.caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.1em;
+  margin-right: -0.5em;
+  vertical-align: text-bottom;
+  background: #ff8c42;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Project dialog */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialog {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.96);
+  }
+}
+.dialog-backdrop {
+  animation: fade 0.25s ease-out;
+  transition: opacity 0.18s ease-in;
+}
+.dialog-panel {
+  animation: dialog 0.45s var(--ease-out);
+  transition: transform 0.18s ease-in;
+}
+.dialog-backdrop.closing {
+  opacity: 0;
+}
+.dialog-backdrop.closing .dialog-panel {
+  transform: translateY(1rem) scale(0.98);
+}
+
+/* Form feedback */
+@keyframes nudge {
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+.nudge {
+  animation: nudge 0.3s ease-in-out;
+}
+.pop {
+  animation: rise 0.5s var(--ease-out);
+}
+
 .btn {
-  @apply inline-flex items-center justify-center gap-[0.5rem] rounded-full px-[1.5rem] py-[0.75rem] text-[0.95rem] font-medium transition duration-300;
+  @apply inline-flex items-center justify-center gap-[0.5rem] rounded-full px-[1.5rem] py-[0.75rem] text-[0.95rem] font-medium transition duration-300 active:scale-[0.97];
 }
 .btn-primary {
   @apply bg-brand text-white hover:bg-brand2 hover:-translate-y-[2px] shadow-[0_0.5rem_1.5rem_-0.5rem_rgba(255,107,0,.6)];
@@ -41,14 +271,24 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .rise {
     opacity: 1;
+  }
+  .timeline::before {
     transform: none;
     transition: none;
+  }
+  .scroll-progress {
+    display: none;
   }
   *,
   *::before,
   *::after {
     animation: none !important;
+  }
+}
+@media print {
+  .rise {
+    opacity: 1;
   }
 }

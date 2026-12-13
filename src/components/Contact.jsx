@@ -79,7 +79,7 @@ export default function Contact() {
         />
       )}
       {errors[name] && (
-        <p className="mt-[0.35rem] text-[0.85rem] text-red-400" role="alert">
+        <p className="nudge mt-[0.35rem] text-[0.85rem] text-red-400" role="alert">
           {errors[name]}
         </p>
       )}
@@ -94,7 +94,7 @@ export default function Contact() {
     >
       <style>{`.input{width:100%;background:#1B1B1B;border:1px solid #353535;border-radius:1rem;padding:.8rem 1rem;font-size:1rem;color:#fff;transition:border-color .2s}.input:focus{outline:none;border-color:#FF6B00}.input[aria-invalid=true]{border-color:#f87171}`}</style>
       <div className="grid gap-[2.5rem] lg:grid-cols-[35%_60%] lg:justify-between">
-        <div className="space-y-[1.5rem]">
+        <div className="rise space-y-[1.5rem]">
           <a
             href={`mailto:${profile.email}`}
             className="card flex items-center gap-[1rem] p-[1.25rem] transition hover:border-brand"
@@ -121,7 +121,8 @@ export default function Contact() {
         <form
           onSubmit={submit}
           noValidate
-          className="card relative overflow-hidden p-[6%] space-y-[1.25rem]"
+          style={{ "--i": 2 }}
+          className="rise card relative overflow-hidden p-[6%] space-y-[1.25rem]"
         >
           <div className="grid gap-[1.25rem] sm:grid-cols-2">
             {field("name", "Full name")}
@@ -160,13 +161,13 @@ export default function Contact() {
           </button>
           <div aria-live="polite">
             {status.state === "success" && (
-              <p className="flex items-center gap-[0.5rem] text-green-400">
+              <p className="flex items-center gap-[0.5rem] pop text-green-400">
                 <CheckCircle2 size={18} />
                 {status.msg}
               </p>
             )}
             {status.state === "error" && (
-              <p className="flex items-center gap-[0.5rem] text-red-400">
+              <p className="flex items-center gap-[0.5rem] nudge text-red-400">
                 <AlertCircle size={18} />
                 {status.msg}
               </p>

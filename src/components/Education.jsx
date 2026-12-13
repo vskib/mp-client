@@ -57,7 +57,7 @@ export default function Education() {
       title="Education"
       subtitle="My academic journey so far."
     >
-      <ol className="relative ml-[1.25rem] border-l-[1px] border-line pl-[2rem]">
+      <ol className="timeline relative ml-[1.25rem] pl-[2rem]">
         <li className="relative">
           <span
             aria-hidden
@@ -66,7 +66,10 @@ export default function Education() {
             <GraduationCap size={12} />
           </span>
 
-          <div className="card p-[1.5rem] md:p-[2rem] w-[100%] md:w-[80%] space-y-[1rem]">
+          <div
+            style={{ "--i": 2 }}
+            className="rise card p-[1.5rem] md:p-[2rem] w-[100%] md:w-[80%] space-y-[1rem]"
+          >
             <p className="text-[0.9rem] text-brand2 font-medium">
               {e.period} · {e.status}
             </p>

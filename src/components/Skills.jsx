@@ -38,23 +38,29 @@ export default function Skills() {
       subtitle="The tools and technologies I use to build and learn."
     >
       <div className="grid gap-[1.5rem] md:grid-cols-2">
-        {skillGroups.map((g) => (
+        {skillGroups.map((g, gi) => (
           <div
             key={g.title}
-            className="card p-[1.5rem] transition hover:border-brand/60"
+            style={{ "--i": gi % 2 }}
+            className="rise card p-[1.5rem] transition hover:border-brand/60"
           >
             <h3 className="font-display text-[1.15rem] font-semibold">
               {g.title}
             </h3>
             <ul className="mt-[1.25rem] flex flex-wrap gap-[0.75rem]">
-              {g.items.map((s) => {
+              {g.items.map((s, i) => {
                 const I = icons[s.icon] || Code2;
                 return (
                   <li
                     key={s.name}
-                    className="flex items-center gap-[0.6rem] rounded-full border-[1px] border-line bg-bg2 px-[1rem] py-[0.55rem] text-[0.9rem] transition hover:border-brand hover:-translate-y-[2px]"
+                    style={{ "--i": (gi % 2) + i + 2 }}
+                    className="rise group flex items-center gap-[0.6rem] rounded-full border-[1px] border-line bg-bg2 px-[1rem] py-[0.55rem] text-[0.9rem] transition hover:border-brand hover:-translate-y-[2px]"
                   >
-                    <I className="text-brand2" size={18} aria-hidden />
+                    <I
+                      className="text-brand2 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-125"
+                      size={18}
+                      aria-hidden
+                    />
                     {s.name}
                   </li>
                 );

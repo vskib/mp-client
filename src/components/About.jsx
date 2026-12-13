@@ -1,33 +1,44 @@
 import { Target, Sparkles } from "lucide-react";
 import { about } from "../data/portfolio";
 import Section from "./Section";
+import useTyped from "../hooks/useTyped";
 
-const Terminal = () => (
-  <div className="card overflow-hidden w-[100%]" aria-hidden>
-    <div className="flex items-center gap-[0.4rem] border-b-[1px] border-line bg-bg2 px-[1rem] py-[0.75rem]">
-      {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
-        <span
-          key={c}
-          className="w-[0.7rem] h-[0.7rem] rounded-full"
-          style={{ background: c }}
-        />
-      ))}
-      <span className="ml-[0.75rem] text-[0.75rem] text-muted">
-        developer.js
-      </span>
-    </div>
-    <pre className="overflow-x-auto p-[1.25rem] text-[0.8rem] sm:text-[0.9rem] leading-relaxed text-muted">
-      <code>{`const developer = {
+const code = `const developer = {
   studying: "BS Information Technology",
   focus: ["React", "Node.js", "PostgreSQL"],
   learning: true,
   buildNext() {
     return "something useful";
   },
-};`}</code>
-    </pre>
-  </div>
-);
+};`;
+
+function Terminal() {
+  const [ref, count] = useTyped(code);
+  return (
+    <div ref={ref} className="rise card overflow-hidden w-[100%]" aria-hidden>
+      <div className="flex items-center gap-[0.4rem] border-b-[1px] border-line bg-bg2 px-[1rem] py-[0.75rem]">
+        {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
+          <span
+            key={c}
+            className="w-[0.7rem] h-[0.7rem] rounded-full"
+            style={{ background: c }}
+          />
+        ))}
+        <span className="ml-[0.75rem] text-[0.75rem] text-muted">
+          developer.js
+        </span>
+      </div>
+      <pre className="overflow-x-auto p-[1.25rem] text-[0.8rem] sm:text-[0.9rem] leading-relaxed text-muted">
+        {/* The untyped part stays in the layout, so the box never resizes. */}
+        <code>
+          {code.slice(0, count)}
+          <span className="caret" />
+          <span className="invisible">{code.slice(count)}</span>
+        </code>
+      </pre>
+    </div>
+  );
+}
 
 export default function About() {
   return (
@@ -39,10 +50,12 @@ export default function About() {
       <div className="grid gap-[2.5rem] lg:grid-cols-[55%_40%] lg:justify-between items-start">
         <div className="space-y-[1.25rem] text-[1rem] leading-relaxed text-muted">
           {about.paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i} className="rise" style={{ "--i": i }}>
+              {p}
+            </p>
           ))}
           <div className="grid gap-[1rem] sm:grid-cols-2 pt-[0.5rem]">
-            <div className="card p-[1.25rem]">
+            <div className="rise card p-[1.25rem]">
               <h3 className="flex items-center gap-[0.5rem] text-white font-medium">
                 <Sparkles size={18} className="text-brand" />
                 Interests
@@ -53,7 +66,7 @@ export default function About() {
                 ))}
               </ul>
             </div>
-            <div className="card p-[1.25rem]">
+            <div className="rise card p-[1.25rem]" style={{ "--i": 1 }}>
               <h3 className="flex items-center gap-[0.5rem] text-white font-medium">
                 <Target size={18} className="text-brand" />
                 Career goals

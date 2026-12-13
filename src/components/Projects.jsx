@@ -73,31 +73,41 @@ const Links = ({ p }) => (
 );
 
 function Modal({ p, onClose }) {
+  const [closing, setClosing] = useState(false);
+  const close = () => setClosing(true);
+
+  // Let the exit transition finish before unmounting.
   useEffect(() => {
-    const k = (e) => e.key === "Escape" && onClose();
+    if (!closing) return;
+    const t = setTimeout(onClose, 180);
+    return () => clearTimeout(t);
+  }, [closing, onClose]);
+
+  useEffect(() => {
+    const k = (e) => e.key === "Escape" && close();
     document.addEventListener("keydown", k);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", k);
       document.body.style.overflow = "";
     };
-  }, [onClose]);
+  }, []);
   return (
     <div
-      className="fixed inset-0 z-[60] grid place-items-center bg-black/70 backdrop-blur-sm p-[4%]"
-      onClick={onClose}
+      className={`dialog-backdrop ${closing ? "closing" : ""} fixed inset-0 z-[60] grid place-items-center bg-black/70 backdrop-blur-sm p-[4%]`}
+      onClick={close}
       role="dialog"
       aria-modal="true"
       aria-label={p.name}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="card w-[100%] max-w-[44rem] max-h-[90vh] overflow-y-auto"
+        className="dialog-panel card w-[100%] max-w-[44rem] max-h-[90vh] overflow-y-auto"
       >
         <div className="relative">
           <Thumb p={p} className="h-[12rem] sm:h-[16rem]" />
           <button
-            onClick={onClose}
+            onClick={close}
             aria-label="Close"
             className="absolute top-[1rem] right-[1rem] grid place-items-center w-[2.5rem] h-[2.5rem] rounded-full bg-bg/80 border-[1px] border-line hover:border-brand"
           >
@@ -135,10 +145,11 @@ export default function Projects() {
       subtitle="Things I've built to practise real-world problem solving. Select a project for details."
     >
       <div className="grid gap-[2%] gap-y-[1.5rem] md:grid-cols-2">
-        {projects.map((p) => (
+        {projects.map((p, i) => (
           <article
             key={p.id}
-            className="card group overflow-hidden transition duration-300 hover:-translate-y-[0.35rem] hover:border-brand/70 hover:shadow-[0_1.5rem_3rem_-1.5rem_rgba(255,107,0,.35)]"
+            style={{ "--i": i % 2 }}
+            className="rise card group overflow-hidden transition duration-300 hover:-translate-y-[0.35rem] hover:border-brand/70 hover:shadow-[0_1.5rem_3rem_-1.5rem_rgba(255,107,0,.35)]"
           >
             <button
               onClick={() => setSel(p)}
@@ -148,7 +159,7 @@ export default function Projects() {
               <div className="overflow-hidden">
                 <Thumb
                   p={p}
-                  className="h-[12rem] transition duration-500 group-hover:scale-105"
+                  className="h-[12rem] object-top transition-[object-position] duration-1000 ease-in-out group-hover:object-bottom"
                 />
               </div>
               <div className="p-[6%] space-y-[1rem]">
@@ -156,7 +167,7 @@ export default function Projects() {
                   <h3 className="font-display text-[1.25rem] font-semibold leading-snug">
                     {p.name}
                   </h3>
-                  <ArrowUpRight className="shrink-0 text-muted transition group-hover:text-brand2" />
+                  <ArrowUpRight className="shrink-0 text-muted transition duration-300 group-hover:text-brand2 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
                 </div>
                 <p className="text-[0.95rem] leading-relaxed text-muted">
                   {p.summary}
