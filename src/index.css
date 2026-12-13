@@ -255,14 +255,17 @@ section[id] {
   animation: rise 0.5s var(--ease-out);
 }
 
-.btn {
-  @apply inline-flex items-center justify-center gap-[0.5rem] rounded-full px-[1.5rem] py-[0.75rem] text-[0.95rem] font-medium transition duration-300 active:scale-[0.97];
-}
-.btn-primary {
-  @apply bg-brand text-white hover:bg-brand2 hover:-translate-y-[2px] shadow-[0_0.5rem_1.5rem_-0.5rem_rgba(255,107,0,.6)];
-}
-.btn-ghost {
-  @apply border-[1px] border-line text-white hover:border-brand hover:text-brand2;
+/* In the components layer so utilities such as "hidden" can override it. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-[0.5rem] rounded-full px-[1.5rem] py-[0.75rem] text-[0.95rem] font-medium transition duration-300 active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply bg-brand text-bg hover:bg-brand2 hover:-translate-y-[2px] shadow-[0_0.5rem_1.5rem_-0.5rem_rgba(255,107,0,.6)];
+  }
+  .btn-ghost {
+    @apply border-[1px] border-line text-white hover:border-brand hover:text-brand2;
+  }
 }
 .card {
   @apply bg-card border-[1px] border-line rounded-[1.5rem];

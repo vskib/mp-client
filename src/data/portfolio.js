@@ -132,5 +132,6 @@ export const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "About Me", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

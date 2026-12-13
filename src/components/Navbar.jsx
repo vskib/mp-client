@@ -61,7 +61,7 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <div
           ref={linksRef}
-          className="relative hidden md:flex items-center gap-[2rem]"
+          className="relative hidden md:flex items-center gap-[1.25rem] lg:gap-[2rem]"
         >
           {navLinks.map(link)}
           {bar && (
