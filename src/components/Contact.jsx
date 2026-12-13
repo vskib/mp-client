@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Mail, Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { profile, socials } from "../data/portfolio";
 import { sendContact } from "../services/api";
@@ -22,6 +22,17 @@ export default function Contact() {
   const [f, setF] = useState(empty);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: "idle", msg: "" });
+
+  // The free server sleeps when idle, so the first message can be slow.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (status.state !== "loading") return;
+    const t = setTimeout(() => setSlow(true), 4000);
+    return () => {
+      clearTimeout(t);
+      setSlow(false);
+    };
+  }, [status.state]);
 
   const change = (e) => {
     setF({ ...f, [e.target.name]: e.target.value });
@@ -160,6 +171,11 @@ export default function Contact() {
             )}
           </button>
           <div aria-live="polite">
+            {slow && (
+              <p className="pop text-[0.95rem] text-muted">
+                The server is waking up. This can take up to a minute.
+              </p>
+            )}
             {status.state === "success" && (
               <p className="flex items-center gap-[0.5rem] pop text-green-400">
                 <CheckCircle2 size={18} />

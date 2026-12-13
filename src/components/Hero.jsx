@@ -1,11 +1,14 @@
-import { Download, FolderGit2 } from "lucide-react";
-import { profile, socials, projects, skillGroups } from "../data/portfolio";
+import { Download, FolderGit2, Mail } from "lucide-react";
+import { profile, socials, education, skillGroups } from "../data/portfolio";
 import SocialIcon from "./SocialIcon";
 import Portrait from "./Portrait";
 
 export default function Hero() {
   const stats = [
-    { value: projects.length, label: "Projects Developed" },
+    {
+      value: `${education.achievements.filter((a) => a.startsWith("Dean")).length}×`,
+      label: "Dean's Lister",
+    },
     {
       value: skillGroups.reduce((n, g) => n + g.items.length, 0),
       label: "Technologies Explored",
@@ -63,10 +66,17 @@ export default function Hero() {
                 View My Projects
               </a>
 
-              <a href={profile.resume} download className="btn btn-ghost">
-                <Download size={18} />
-                Download Resume
-              </a>
+              {__HAS_RESUME__ ? (
+                <a href={profile.resume} download className="btn btn-ghost">
+                  <Download size={18} />
+                  Download Resume
+                </a>
+              ) : (
+                <a href="#contact" className="btn btn-ghost">
+                  <Mail size={18} />
+                  Contact Me
+                </a>
+              )}
             </div>
 
             <div

@@ -5,8 +5,9 @@ export const profile = {
   intro:
     "An Information Technology student passionate about building modern web applications, exploring emerging technologies, and transforming ideas into functional digital experiences.",
   tagline: "Building ideas into meaningful digital experiences.",
-  photo: "/images/profile.jpg", // replace with your own photo
-  resume: "/resume.pdf",
+  photo: "/images/profile.webp", // large portrait in the hero
+  avatar: "/images/avatar.webp", // small square crop for the navbar and footer
+  resume: "/resume.pdf", // the button appears once client/public/resume.pdf exists
   startYear: 2024, // used to compute "Years of Learning"
   email: "jameskivenburce0@gmail.com",
   location: "Philippines",
@@ -88,9 +89,9 @@ export const projects = [
     id: "tindaflow",
     name: "TindaFlow",
     summary:
-      "A point-of-sale, inventory and customer credit (utang) system for Filipino sari-sari stores.",
+      "A point-of-sale, inventory and customer credit (utang) system for Filipino sari-sari stores, used by a real store.",
     details:
-      "A sari-sari store has to track more than sales: who owes what, which items are running out, and who was at the counter. TindaFlow keeps all of it in one place, and a real store uses it. Owners see sales, estimated profit and stock, while cashiers get their own sign-in with only the tools they need. Sales made without internet are saved on the device and uploaded later. To look around without an account, choose “Try the demo” on the site.",
+      "A sari-sari store has to track more than sales: who owes what, which items are running out, and who was at the counter. TindaFlow keeps all of it in one place. Owners see sales, estimated profit and stock, while cashiers get their own sign-in with only the tools they need. Sales made without internet are saved on the device and uploaded later. To look around without an account, choose “Try the demo” on the site.",
     stack: [
       "React",
       "Tailwind CSS",
@@ -107,6 +108,7 @@ export const projects = [
       "Stock and expiry tracking, plus PDF and Excel sales reports",
     ],
     image: "/images/projects/tindaflow-sell.webp",
+    imageMobile: "/images/projects/tindaflow-utang.webp", // optional
     github: "https://github.com/vskib/tindahan_frontend",
     demo: "https://tindaflow.vercel.app/",
   },
@@ -131,7 +133,8 @@ export const education = {
       name: "Certified Data Science Associate (CDSA)",
       issuer: "East West International Educational Specialists, Inc.",
       date: "August 25, 2026",
-      credentialUrl: "https://eastwest-lms.com/",
+      credentialUrl: "", // link to your own certificate, if you have one
+      issuerUrl: "https://eastwest-lms.com/",
     },
   ],
 };

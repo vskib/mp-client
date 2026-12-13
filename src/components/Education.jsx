@@ -1,54 +1,6 @@
-
-import { GraduationCap, ExternalLink } from "lucide-react";
+import { Award, BadgeCheck, ExternalLink, GraduationCap } from "lucide-react";
 import { education as e } from "../data/portfolio";
 import Section from "./Section";
-
-const List = ({ title, items = [] }) =>
-  items.length > 0 && (
-    <div>
-      <h4 className="font-medium">{title}</h4>
-      <ul className="mt-[0.5rem] list-disc pl-[1.25rem] text-muted space-y-[0.2rem]">
-        {items.map((item, index) => (
-          <li key={`${title}-${index}`}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  );
-
-const Certifications = ({ items = [] }) =>
-  items.length > 0 && (
-    <div>
-      <h4 className="font-medium">Certifications</h4>
-
-      <div className="mt-[0.5rem] space-y-[0.75rem]">
-        {items.map((cert, index) => (
-          <div key={`${cert.name}-${index}`}>
-            <p className="font-medium text-text">{cert.name}</p>
-
-            <p className="text-sm text-muted">
-              Issued by {cert.issuer}
-            </p>
-
-            <p className="text-sm text-muted">
-              Date issued: {cert.date}
-            </p>
-
-            {cert.credentialUrl && (
-              <a
-                href={cert.credentialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 mt-1 text-brand2 hover:underline text-sm"
-              >
-                View Certification
-                <ExternalLink size={14} />
-              </a>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
 
 export default function Education() {
   return (
@@ -61,30 +13,84 @@ export default function Education() {
         <li className="relative">
           <span
             aria-hidden
-            className="absolute -left-[2.75rem] top-[1.25rem] grid place-items-center w-[1.5rem] h-[1.5rem] rounded-full bg-brand ring-[0.5rem] ring-bg"
+            className="absolute -left-[2.75rem] top-[1.25rem] grid place-items-center w-[1.5rem] h-[1.5rem] rounded-full bg-brand text-bg ring-[0.5rem] ring-bg"
           >
-            <GraduationCap size={12} />
+            <GraduationCap size={14} />
           </span>
 
-          <div
-            style={{ "--i": 2 }}
-            className="rise card p-[1.5rem] md:p-[2rem] w-[100%] md:w-[80%] space-y-[1rem]"
-          >
-            <p className="text-[0.9rem] text-brand2 font-medium">
-              {e.period} · {e.status}
-            </p>
+          <div className="grid gap-[1.5rem] lg:grid-cols-[1.4fr_1fr]">
+            <div
+              style={{ "--i": 1 }}
+              className="rise card p-[1.5rem] md:p-[2rem]"
+            >
+              <p className="text-[0.9rem] text-brand2 font-medium">
+                {e.period} · {e.status}
+              </p>
+              <h3 className="mt-[0.75rem] font-display text-[1.35rem] font-semibold">
+                {e.degree}
+              </h3>
+              <p className="mt-[0.5rem] text-muted">{e.school}</p>
 
-            <h3 className="font-display text-[1.35rem] font-semibold">
-              {e.degree}
-            </h3>
+              {e.coursework.length > 0 && (
+                <p className="mt-[1rem] text-muted">
+                  Relevant coursework: {e.coursework.join(", ")}
+                </p>
+              )}
 
-            <p className="text-muted">{e.school}</p>
+              {e.achievements.length > 0 && (
+                <>
+                  <h4 className="mt-[1.5rem] font-medium">Achievements</h4>
+                  <ul className="mt-[0.75rem] space-y-[0.6rem]">
+                    {e.achievements.map((a) => (
+                      <li
+                        key={a}
+                        className="flex items-center gap-[0.75rem] rounded-[1rem] border-[1px] border-brand/30 bg-brand/10 px-[1rem] py-[0.7rem]"
+                      >
+                        <Award
+                          size={20}
+                          className="shrink-0 text-brand2"
+                          aria-hidden
+                        />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
 
-            <List title="Relevant coursework" items={e.coursework} />
-
-            <List title="Achievements" items={e.achievements} />
-
-            <Certifications items={e.certifications} />
+            {e.certifications.map((c, i) => (
+              <div
+                key={c.name}
+                style={{ "--i": i + 3 }}
+                className="rise card p-[1.5rem] md:p-[2rem]"
+              >
+                <BadgeCheck size={32} className="text-brand2" aria-hidden />
+                <p className="mt-[1rem] text-[0.9rem] text-muted">
+                  Certification
+                </p>
+                <h3 className="mt-[0.25rem] font-display text-[1.2rem] font-semibold leading-snug">
+                  {c.name}
+                </h3>
+                <p className="mt-[0.75rem] text-[0.95rem] text-muted">
+                  {c.issuer}
+                </p>
+                <p className="mt-[0.25rem] text-[0.95rem] text-muted">
+                  {c.date}
+                </p>
+                {(c.credentialUrl || c.issuerUrl) && (
+                  <a
+                    href={c.credentialUrl || c.issuerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-[1rem] inline-flex items-center gap-[0.35rem] text-[0.95rem] text-brand2 hover:underline underline-offset-4"
+                  >
+                    {c.credentialUrl ? "View certificate" : "Visit issuer"}
+                    <ExternalLink size={14} aria-hidden />
+                  </a>
+                )}
+              </div>
+            ))}
           </div>
         </li>
       </ol>

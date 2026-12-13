@@ -52,7 +52,7 @@ export default function Navbar() {
         {/* Profile Photo Logo */}
         <a href="#home" className="flex items-center" aria-label="Home">
           <img
-            src={profile.photo}
+            src={profile.avatar}
             alt={profile.name}
             className="w-[2.5rem] h-[2.5rem] rounded-full object-cover object-center border-[1px] border-brand/50"
           />

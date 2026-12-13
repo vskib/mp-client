@@ -4,12 +4,12 @@ import SocialIcon from "./SocialIcon";
 export default function Footer() {
   return (
     <footer className="border-t-[1px] border-line px-[5vw] py-[3rem]">
-      <div className="mx-auto max-w-[75rem] w-[100%] grid gap-[2rem] md:grid-cols-3 items-center">
+      <div className="mx-auto max-w-[75rem] w-[100%] grid gap-[2rem] lg:grid-cols-[1fr_auto_1fr] items-center">
         {/* Profile Photo and Tagline */}
         <div>
           <a href="#home" aria-label="Back to home" className="inline-flex">
             <img
-              src={profile.photo}
+              src={profile.avatar}
               alt={profile.name}
               className="w-[2.5rem] h-[2.5rem] rounded-full object-cover object-center border-[1px] border-brand/50"
             />
@@ -23,7 +23,7 @@ export default function Footer() {
         {/* Footer Navigation */}
         <nav
           aria-label="Footer"
-          className="flex flex-wrap gap-x-[1.5rem] gap-y-[0.5rem] md:justify-center"
+          className="flex flex-wrap gap-x-[1.5rem] gap-y-[0.5rem] lg:justify-center"
         >
           {navLinks.map((l) => (
             <a
@@ -37,7 +37,7 @@ export default function Footer() {
         </nav>
 
         {/* Social Links */}
-        <div className="flex gap-[0.75rem] md:justify-end">
+        <div className="flex gap-[0.75rem] lg:justify-end">
           {socials.map((s) => (
             <SocialIcon key={s.label} {...s} />
           ))}
