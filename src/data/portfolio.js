@@ -85,21 +85,30 @@ export const skillGroups = [
 // Leave github/demo/image as "" until real ones exist. Empty values are hidden.
 export const projects = [
   {
-    id: "ches-tindahan",
-    name: "Che's Tindahan POS & Inventory System",
+    id: "tindaflow",
+    name: "TindaFlow",
     summary:
-      "A point-of-sale and inventory management solution designed to simplify retail store operations.",
+      "A point-of-sale, inventory and customer credit (utang) system for Filipino sari-sari stores.",
     details:
-      "Designed to help a small retail store record sales and keep track of stock in one place. Replace this text with your own description of the problem, your role, and what you learned.",
-    stack: ["React", "Node.js", "Express", "PostgreSQL"], // update to the stack you actually used
-    features: [
-      "Point-of-sale checkout",
-      "Inventory tracking",
-      "Product management",
+      "A sari-sari store has to track more than sales: who owes what, which items are running out, and who was at the counter. TindaFlow keeps all of it in one place, and a real store uses it. Owners see sales, estimated profit and stock, while cashiers get their own sign-in with only the tools they need. Sales made without internet are saved on the device and uploaded later. To look around without an account, choose “Try the demo” on the site.",
+    stack: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Supabase",
     ],
-    image: "/images/projects/p1.png",
+    features: [
+      "Checkout with barcode scanning, cash and e-wallet payments",
+      "Offline sales that upload once internet is back",
+      "Utang balances and partial payments per customer",
+      "Separate owner and cashier accounts, with shifts and alerts",
+      "Stock and expiry tracking, plus PDF and Excel sales reports",
+    ],
+    image: "/images/projects/tindaflow-sell.webp",
     github: "https://github.com/vskib/tindahan_frontend",
-    demo: "https://ches-tindahan.vercel.app",
+    demo: "https://tindaflow.vercel.app/",
   },
 ];
 
