@@ -162,7 +162,8 @@ function Modal({ p, onClose }) {
   );
 }
 
-// The first project in portfolio.js gets the full-width showcase.
+// The first project in portfolio.js gets the full-width showcase. So does the
+// second when there are only two, since a lone card would leave half a row empty.
 const Showcase = ({ p, onOpen }) => (
   <article className="rise card group overflow-hidden md:col-span-2 grid lg:grid-cols-[58%_42%] transition-colors duration-300 hover:border-brand/70">
     <button
@@ -235,15 +236,18 @@ const Card = ({ p, i, onOpen }) => (
 
 export default function Projects() {
   const [sel, setSel] = useState(null);
-  const [first, ...rest] = projects;
+  const showcased = projects.length === 2 ? 2 : 1;
+  const rest = projects.slice(showcased);
   return (
     <Section
       id="projects"
-      title={rest.length ? "Featured Projects" : "Featured Project"}
+      title={projects.length > 1 ? "Featured Projects" : "Featured Project"}
       subtitle="Built to solve a real-world problem, and to learn by shipping."
     >
       <div className="grid gap-[1.5rem] md:grid-cols-2">
-        <Showcase p={first} onOpen={() => setSel(first)} />
+        {projects.slice(0, showcased).map((p) => (
+          <Showcase key={p.id} p={p} onOpen={() => setSel(p)} />
+        ))}
         {rest.map((p, i) => (
           <Card key={p.id} p={p} i={i} onOpen={() => setSel(p)} />
         ))}

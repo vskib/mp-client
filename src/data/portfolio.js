@@ -112,6 +112,34 @@ export const projects = [
     github: "https://github.com/vskib/tindahan_frontend",
     demo: "https://tindaflow.vercel.app/",
   },
+  {
+    id: "arachnex",
+    name: "ARACHNEX",
+    summary:
+      "A private, invitation-only map for families and close friends. Each person decides who can see their location, and when.",
+    details:
+      "Location sharing should not mean being tracked. In ARACHNEX you join small groups called circles, and sharing starts switched off in each one. People can share, pause or stop whenever they like, and only their latest location is kept, never a history. Access rules are enforced in the database itself, so someone who leaves a circle or stops sharing disappears from the map right away. It runs in the browser and can be installed on a phone or computer.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "PostGIS",
+      "MapLibre",
+    ],
+    features: [
+      "Live map of everyone who is sharing with your circle",
+      "Share, pause or stop separately for each circle",
+      "Invitations by link or code, with expiry and use limits",
+      "SOS alerts that show who in the circle has seen them",
+      "Safety threads that alert your circle if you don't arrive on time",
+    ],
+    image: "/images/projects/arachnex-landing.webp",
+    imageMobile: "/images/projects/arachnex-phone.webp",
+    github: "",
+    demo: "https://arachnex.vercel.app/",
+  },
 ];
 
 export const education = {
