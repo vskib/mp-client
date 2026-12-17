@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { profile, socials } from "../data/portfolio";
 import useReveal from "../hooks/useReveal";
+import ContactForm from "./ContactForm";
 
 const icons = { github: Github, linkedin: Linkedin, facebook: Facebook };
 
@@ -136,6 +137,7 @@ export default function Contact() {
               })}
             </ul>
           </div>
+          <ContactForm />
         </div>
       </div>
     </section>
