@@ -88,41 +88,47 @@ export const skillGroups = [
 ];
 
 // Leave github/demo/image as "" until real ones exist. Empty values are hidden.
+// accent is the colour behind the project's screenshots. The first 4 features show on the card.
 export const projects = [
   {
     id: "tindaflow",
     name: "TindaFlow",
+    accent: "#1F8A4C",
     summary:
-      "A point-of-sale, inventory and customer credit (utang) system for Filipino sari-sari stores. Built solo and used by a real store.",
+      "A point-of-sale and store manager for Filipino sari-sari stores. Sales, stock, customer credit (utang) and cash in one app that keeps selling without internet. Built solo and used by a real store.",
     details:
-      "A sari-sari store has to track more than sales: who owes what, which items are running out, and who was at the counter. TindaFlow keeps all of it in one place. Owners see sales, estimated profit and stock, while cashiers get their own sign-in with only the tools they need. Sales made without internet are saved on the device and uploaded later. I built every part of it myself, from the interface to the database. To look around without an account, choose “Try the demo” on the site.",
+      "A sari-sari store has to track more than sales: who owes what, which items are about to expire, and whether the cash in the drawer matches the day. TindaFlow keeps all of it in one place. Owners see sales, estimated profit, stock and alerts about what their cashiers did, while cashiers get their own sign-in with only the tools they need. Sales and utang payments made without internet wait on the device and upload later. To look around without an account, choose “Try the demo” on the site, as an owner or as a cashier.",
     stack: [
       "React",
       "Tailwind CSS",
+      "daisyUI",
       "Node.js",
       "Express",
       "PostgreSQL",
       "Supabase",
     ],
     features: [
-      "Checkout with barcode scanning, cash and e-wallet payments",
-      "Offline sales that upload once internet is back",
-      "Utang balances and partial payments per customer",
-      "Separate owner and cashier accounts, with shifts and alerts",
-      "Stock and expiry tracking, plus PDF and Excel sales reports",
+      "Checkout with barcode scanning, cash, GCash and Maya",
+      "Sells without internet and syncs when it's back",
+      "Utang balances, partial payments and credit limits",
+      "Stock tracking, with items close to expiry shown first",
+      "Owner and cashier accounts, with store hours and owner alerts",
+      "Opening cash and end-of-day count of coins and bills",
+      "Sales reports in PDF and Excel, plus a full backup download",
     ],
     image: "/images/projects/tindaflow-sell.webp",
     imageMobile: "/images/projects/tindaflow-utang.webp", // optional
-    github: "https://github.com/vskib/tindahan_frontend",
+    github: "https://github.com/vskib/sarisari_pos_frontend",
     demo: "https://tindaflow.vercel.app/",
   },
   {
     id: "arachnex",
     name: "ARACHNEX",
+    accent: "#D11F33",
     summary:
-      "A private, invitation-only map for families and close friends. Each person decides who can see their location, and when.",
+      "A private safety app for family and close friends. See your people, know they arrived, and reach them in one press when something's wrong. Runs on the web and on Android.",
     details:
-      "Location sharing should not mean being tracked. In ARACHNEX you join small groups called circles, and sharing starts switched off in each one. People can share, pause or stop whenever they like, and only their latest location is kept, never a history. Access rules are enforced in the database itself, so someone who leaves a circle or stops sharing disappears from the map right away. It runs in the browser and can be installed on a phone or computer.",
+      "Location sharing should not mean being tracked. In ARACHNEX you join small invitation-only groups called circles, and each person decides who can see them and when. Only the latest location is kept, never a history, and the access rules are enforced in the database itself with row-level security. On top of the live map there are SOS alerts, saved places that tell a circle when you arrive or leave, and safety threads for trips home. It installs as a PWA or as an Android app, with push notifications for alerts when the app is closed.",
     stack: [
       "React",
       "TypeScript",
@@ -131,17 +137,19 @@ export const projects = [
       "PostgreSQL",
       "PostGIS",
       "MapLibre",
+      "Capacitor",
     ],
     features: [
-      "Live map of everyone who is sharing with your circle",
-      "Share, pause or stop separately for each circle",
+      "Live map with share, pause or stop for each circle",
+      "One-press SOS alerts to the people in your circle",
+      "Safety threads for letting your circle know you got home",
+      "Saved places with optional arrive and leave updates",
       "Invitations by link or code, with expiry and use limits",
-      "SOS alerts that show who in the circle has seen them",
-      "Safety threads that alert your circle if you don't arrive on time",
+      "Push notifications on the web and in the Android app",
     ],
     image: "/images/projects/arachnex-landing.webp",
     imageMobile: "/images/projects/arachnex-phone.webp",
-    github: "",
+    github: "https://github.com/vskib/arachnex",
     demo: "https://arachnex.vercel.app/",
   },
 ];

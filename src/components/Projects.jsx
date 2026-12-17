@@ -162,38 +162,59 @@ function Modal({ p, onClose }) {
   );
 }
 
-const Card = ({ p, i, onOpen }) => (
-  <div className="rise" style={{ "--i": i % 2 }}>
-    <article className="card group h-[100%] flex flex-col overflow-hidden p-[0.75rem] transition duration-300 hover:-translate-y-[0.35rem] hover:border-brand/70 hover:shadow-[0_1.5rem_3rem_-1.5rem_rgba(255,107,0,.4)]">
-      <button
-        onClick={onOpen}
-        aria-label={`View details of ${p.name}`}
-        className="relative block w-[100%] aspect-[56/39] overflow-hidden rounded-[1.4rem] bg-[#1B0E05]"
+const Card = ({ p, i, onOpen }) => {
+  const flip = i % 2 === 1;
+  const accent = p.accent || "#FF6B00";
+  return (
+    <div className="rise">
+      <article
+        style={{ "--accent": accent }}
+        className={`card group grid overflow-hidden p-[0.75rem] lg:items-center transition duration-500 hover:border-[var(--accent)] ${flip ? "lg:grid-cols-[43%_57%]" : "lg:grid-cols-[57%_43%]"}`}
       >
-        <span
-          aria-hidden
-          className="absolute left-[25%] top-[10%] w-[60%] aspect-square rounded-full bg-brand/45 blur-[4rem]"
-        />
-        <Thumb
-          p={p}
-          className="absolute left-[6%] top-[13%] !w-[84%] aspect-[16/10] rounded-[0.75rem] border-[1px] border-white/15 -rotate-3 transition-transform duration-700 ease-out group-hover:-rotate-1 group-hover:scale-[1.04]"
-        />
-        {p.imageMobile && (
-          <img
-            src={p.imageMobile}
-            alt=""
-            loading="lazy"
-            className="absolute right-[4%] top-[25%] w-[24%] rounded-[1rem] border-[1px] border-white/15 shadow-2xl rotate-6 transition-transform duration-700 ease-out group-hover:rotate-3 group-hover:-translate-y-[0.75rem]"
+        <button
+          onClick={onOpen}
+          aria-label={`View details of ${p.name}`}
+          className={`relative block w-[100%] aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-bg2 ${flip ? "lg:order-2" : ""}`}
+        >
+          <span
+            aria-hidden
+            className="absolute inset-0 opacity-30"
+            style={{
+              background: `radial-gradient(circle at 60% 40%, ${accent}, transparent 75%)`,
+            }}
           />
-        )}
-      </button>
-      <div className="flex flex-1 flex-col gap-[1.15rem] p-[1.15rem] pt-[1.75rem]">
-        <h3 className="font-display text-[1.75rem] sm:text-[2.25rem] font-semibold leading-tight tracking-tight">
-          {p.name}
-        </h3>
-        <p className="leading-relaxed text-muted">{p.summary}</p>
-        <Badges items={p.stack} />
-        <div className="mt-auto space-y-[1rem] pt-[0.25rem]">
+          <Thumb
+            p={p}
+            className="absolute left-[6%] top-[15%] !w-[82%] aspect-[16/10] rounded-[0.75rem] border-[1px] border-white/15 shadow-2xl -rotate-3 transition-transform duration-700 ease-out group-hover:-rotate-1 group-hover:scale-[1.03]"
+          />
+          {p.imageMobile && (
+            <img
+              src={p.imageMobile}
+              alt=""
+              loading="lazy"
+              className="absolute right-[5%] top-[19%] w-[25%] rounded-[1rem] border-[1px] border-white/20 shadow-2xl rotate-6 transition-transform duration-700 ease-out group-hover:rotate-3 group-hover:-translate-y-[0.75rem]"
+            />
+          )}
+        </button>
+        <div className="space-y-[1.25rem] p-[1.15rem] py-[1.75rem] lg:p-[2rem]">
+          <p className="font-mono text-[0.85rem] text-brand2">
+            {String(i + 1).padStart(2, "0")}
+          </p>
+          <h3 className="font-display text-[2rem] sm:text-[2.6rem] font-semibold leading-tight tracking-tight">
+            {p.name}
+          </h3>
+          <p className="leading-relaxed text-muted">{p.summary}</p>
+          <ul className="space-y-[0.55rem] text-[0.9rem]">
+            {p.features.slice(0, 4).map((f) => (
+              <li key={f} className="flex gap-[0.65rem]">
+                <span aria-hidden className="text-brand2">
+                  ✦
+                </span>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <Badges items={p.stack} />
           <Links p={p} />
           <button
             onClick={onOpen}
@@ -203,10 +224,10 @@ const Card = ({ p, i, onOpen }) => (
             <ArrowUpRight size={16} aria-hidden />
           </button>
         </div>
-      </div>
-    </article>
-  </div>
-);
+      </article>
+    </div>
+  );
+};
 
 export default function Projects() {
   const [sel, setSel] = useState(null);
@@ -217,7 +238,7 @@ export default function Projects() {
       title={projects.length > 1 ? "Featured Projects" : "Featured Project"}
       subtitle="Built to solve a real-world problem, and to learn by shipping."
     >
-      <div className="grid gap-[1.5rem] md:grid-cols-2">
+      <div className="grid gap-[1.75rem]">
         {projects.map((p, i) => (
           <Card key={p.id} p={p} i={i} onOpen={() => setSel(p)} />
         ))}
