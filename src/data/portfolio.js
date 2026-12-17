@@ -1,7 +1,7 @@
 // ✏️  EDIT THIS FILE to personalise the whole site.
 export const profile = {
   name: "James Kiven Burce",
-  brand: "kiven.dev", // logo text in the navbar
+  brand: "devkib", // logo text in the navbar
   status: "Open to internships", // badge above your name; "" hides it
   headline: "3rd Year IT Student | Aspiring Full-Stack Developer",
   intro:
