@@ -192,7 +192,7 @@ export const education = {
       issuer: "East West International Educational Specialists, Inc.",
       date: "August 25, 2026",
       credentialUrl: "", // link to your own certificate, if you have one
-      issuerUrl: "https://eastwest-lms.com/",
+      issuerUrl: "",
     },
   ],
 };
