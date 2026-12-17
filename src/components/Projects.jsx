@@ -147,6 +147,14 @@ function Modal({ p, onClose }) {
         <div className="p-[6%] space-y-[1.25rem]">
           <h3 className="font-display text-[1.6rem] font-semibold">{p.name}</h3>
           <p className="text-[1rem] leading-relaxed text-muted">{p.details}</p>
+          {p.caseStudy?.map((s) => (
+            <div key={s.title}>
+              <h4 className="mb-[0.5rem] font-medium">{s.title}</h4>
+              <p className="text-[0.95rem] leading-relaxed text-muted">
+                {s.body}
+              </p>
+            </div>
+          ))}
           <div>
             <h4 className="mb-[0.5rem] font-medium">Key features</h4>
             <Features items={p.features} />
@@ -220,7 +228,7 @@ const Card = ({ p, i, onOpen }) => {
             onClick={onOpen}
             className="inline-flex items-center gap-[0.35rem] text-[0.95rem] text-brand2 hover:underline underline-offset-4"
           >
-            Read more about {p.name}
+            {p.caseStudy ? "Read the case study" : `Read more about ${p.name}`}
             <ArrowUpRight size={16} aria-hidden />
           </button>
         </div>

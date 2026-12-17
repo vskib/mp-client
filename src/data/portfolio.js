@@ -10,7 +10,6 @@ export const profile = {
   photo: "/images/profile.webp", // large portrait in the hero
   avatar: "/images/avatar.webp", // small square crop for the navbar and footer
   resume: "/resume.pdf", // the button appears once client/public/resume.pdf exists
-  startYear: 2024, // used to compute "Years of Learning"
   email: "jameskivenburce0@gmail.com",
   location: "Philippines",
 };
@@ -115,6 +114,25 @@ export const projects = [
       "Owner and cashier accounts, with store hours and owner alerts",
       "Opening cash and end-of-day count of coins and bills",
       "Sales reports in PDF and Excel, plus a full backup download",
+    ],
+    // optional: extra sections shown in the project's dialog
+    caseStudy: [
+      {
+        title: "The problem",
+        body: "A store can't stop selling because the signal dropped. A checkout that waits for the server means a customer standing at the counter and a sale that might never get recorded.",
+      },
+      {
+        title: "The hard part",
+        body: "Saving a sale offline is easy. Uploading it exactly once is not: the connection can die after the server saved the sale but before the phone hears back, so a naive retry records the same sale twice and throws off stock, cash and utang.",
+      },
+      {
+        title: "How I solved it",
+        body: "Every sale carries an idempotency key, so the server saves it once however many times it is sent. Each waiting sale gets its own storage entry, so two open tabs can't overwrite each other. Sales upload before utang payments, because a payment may be for credit that is still waiting on the device.",
+      },
+      {
+        title: "When it still fails",
+        body: "Not every error should be retried. No internet or a busy server means try again later. A clear rejection from the server is kept and shown to the cashier, so a person decides what happens to it and no sale silently disappears.",
+      },
     ],
     image: "/images/projects/tindaflow-sell.webp",
     imageMobile: "/images/projects/tindaflow-utang.webp", // optional
