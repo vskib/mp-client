@@ -10,7 +10,7 @@ export const profile = {
   photo: "/images/profile.webp", // large portrait in the hero
   avatar: "/images/avatar.webp", // small square crop for the navbar and footer
   resume: "/resume.pdf", // the button appears once client/public/resume.pdf exists
-  email: "jameskivenburce0@gmail.com",
+  email: "iamdevkib@yahoo.com",
   location: "Philippines",
 };
 
