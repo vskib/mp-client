@@ -7,12 +7,11 @@ export default function Footer() {
       <div className="mx-auto max-w-[75rem] w-[100%] grid gap-[2rem] lg:grid-cols-[1fr_auto_1fr] items-center">
         {/* Profile Photo and Tagline */}
         <div>
-          <a href="#home" aria-label="Back to home" className="inline-flex">
-            <img
-              src={profile.avatar}
-              alt={profile.name}
-              className="w-[2.5rem] h-[2.5rem] rounded-full object-cover object-center border-[1px] border-brand/50"
-            />
+          <a
+            href="#home"
+            className="inline-flex font-display font-semibold text-[1.1rem]"
+          >
+            {profile.brand}
           </a>
 
           <p className="mt-[0.75rem] text-[0.95rem] text-muted">

@@ -2,7 +2,7 @@
 export const profile = {
   name: "James Kiven Burce",
   brand: "devkib", // logo text in the navbar
-  status: "Open to internships", // badge above your name; "" hides it
+  status: "", // badge above your name; "" hides it
   headline: "3rd Year IT Student | Aspiring Full-Stack Developer",
   intro:
     "An Information Technology student passionate about building modern web applications, exploring emerging technologies, and transforming ideas into functional digital experiences.",
