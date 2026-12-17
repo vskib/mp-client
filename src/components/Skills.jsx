@@ -1,74 +1,64 @@
-import { Network, Code2 } from "lucide-react";
-import { FaHtml5, FaCss3Alt } from "react-icons/fa6";
-import {
-  SiJavascript,
-  SiReact,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiExpress,
-  SiPostgresql,
-  SiSupabase,
-  SiGit,
-} from "react-icons/si";
-import { Github } from "lucide-react";
 import { skillGroups } from "../data/portfolio";
-import Section from "./Section";
+import useReveal from "../hooks/useReveal";
+import techIcon from "./techIcons";
 
-const icons = {
-  html: FaHtml5,
-  css: FaCss3Alt,
-  js: SiJavascript,
-  react: SiReact,
-  tailwind: SiTailwindcss,
-  node: SiNodedotjs,
-  express: SiExpress,
-  api: Network,
-  postgres: SiPostgresql,
-  supabase: SiSupabase,
-  git: SiGit,
-  github: Github,
-  vscode: Code2, 
-};
+const skills = skillGroups.flatMap((g) => g.items);
+const tilts = [-7, 4, -4, 8, 6, -6, 5, -7, 6, 3];
 
 export default function Skills() {
+  const ref = useReveal();
   return (
-    <Section
+    <section
       id="skills"
-      title="Technical Skills"
-      subtitle="The tools and technologies I use to build and learn."
+      ref={ref}
+      className="relative overflow-hidden px-[5vw] py-[4rem] lg:py-0 lg:h-[46rem] lg:grid lg:place-items-center"
     >
-      <div className="grid gap-[1.5rem] md:grid-cols-2">
-        {skillGroups.map((g, gi) => (
-          <div
-            key={g.title}
-            style={{ "--i": gi % 2 }}
-            className="rise card p-[1.5rem] transition hover:border-brand/60"
-          >
-            <h3 className="font-display text-[1.15rem] font-semibold">
-              {g.title}
-            </h3>
-            <ul className="mt-[1.25rem] flex flex-wrap gap-[0.75rem]">
-              {g.items.map((s, i) => {
-                const I = icons[s.icon] || Code2;
-                return (
-                  <li
-                    key={s.name}
-                    style={{ "--i": (gi % 2) + i + 2 }}
-                    className="rise group flex items-center gap-[0.6rem] rounded-full border-[1px] border-line bg-bg2 px-[1rem] py-[0.55rem] text-[0.9rem] transition hover:border-brand hover:-translate-y-[2px]"
-                  >
-                    <I
-                      className="text-brand2 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-125"
-                      size={18}
-                      aria-hidden
-                    />
-                    {s.name}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </Section>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 w-[min(32rem,90%)] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/20 blur-[6rem]"
+      />
+      <header className="rise relative text-center">
+        <p className="tag mx-auto mb-[1rem]">Stack</p>
+        <h2 className="font-display text-[2.25rem] md:text-[3.5rem] font-semibold leading-[1.15] tracking-tight">
+          Technical Skills
+        </h2>
+        <p className="mx-auto mt-[0.75rem] max-w-[22rem] text-muted leading-relaxed">
+          The tools and technologies I use to build and learn.
+        </p>
+      </header>
+
+      {/* Phones and tablets: a wrapped cluster. Desktop: spread on an ellipse around the heading. */}
+      <ul className="relative mt-[2.5rem] flex flex-wrap justify-center gap-[0.75rem] lg:mt-0 lg:block lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-[min(75rem,92%)] lg:-translate-x-1/2 lg:pointer-events-none">
+        {skills.map((s, i) => {
+          const { Icon, color } = techIcon(s.icon);
+          const a = -Math.PI / 2 + ((i + 0.5) * 2 * Math.PI) / skills.length;
+          return (
+            <li
+              key={s.name}
+              style={{
+                "--x": `${50 + 42 * Math.cos(a)}%`,
+                "--y": `${50 + 41 * Math.sin(a)}%`,
+                "--tilt": `${tilts[i % tilts.length]}deg`,
+              }}
+              className="lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rotate-[var(--tilt)] lg:pointer-events-auto"
+            >
+              <span
+                style={{
+                  "--bob": `${2.2 + (i % 3) * 0.7}s`,
+                  "--bob-delay": `${-i * 0.6}s`,
+                  "--amp": `${6 + (i % 3) * 3}px`,
+                }}
+                className="bob block"
+              >
+                <span className="flex items-center gap-[0.65rem] whitespace-nowrap rounded-full border-[1px] border-white/10 bg-card py-[0.65rem] pl-[0.8rem] pr-[1.2rem] text-[0.9rem] font-medium shadow-[0_0.875rem_2rem_rgba(255,107,0,.2)] transition duration-300 hover:scale-110 hover:border-brand">
+                  <Icon size={22} style={{ color }} aria-hidden />
+                  {s.name}
+                </span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

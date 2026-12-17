@@ -49,13 +49,11 @@ export default function Navbar() {
         aria-label="Main"
         className="mx-auto max-w-[75rem] w-[100%] rounded-full border-[1px] border-line bg-bg/80 backdrop-blur-md px-[1.25rem] py-[0.6rem] flex items-center justify-between"
       >
-        {/* Profile Photo Logo */}
-        <a href="#home" className="flex items-center" aria-label="Home">
-          <img
-            src={profile.avatar}
-            alt={profile.name}
-            className="w-[2.5rem] h-[2.5rem] rounded-full object-cover object-center border-[1px] border-brand/50"
-          />
+        <a
+          href="#home"
+          className="flex min-h-[2.5rem] items-center pl-[0.25rem] font-display font-semibold text-[1.1rem]"
+        >
+          {profile.brand}
         </a>
 
         {/* Desktop Navigation */}
@@ -63,7 +61,7 @@ export default function Navbar() {
           ref={linksRef}
           className="relative hidden md:flex items-center gap-[1.25rem] lg:gap-[2rem]"
         >
-          {navLinks.map(link)}
+          {navLinks.slice(1).map(link)}
           {bar && (
             <span
               aria-hidden

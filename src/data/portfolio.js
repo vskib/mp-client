@@ -1,6 +1,8 @@
 // ✏️  EDIT THIS FILE to personalise the whole site.
 export const profile = {
   name: "James Kiven Burce",
+  brand: "kiven.dev", // logo text in the navbar
+  status: "Open to internships", // badge above your name; "" hides it
   headline: "3rd Year IT Student | Aspiring Full-Stack Developer",
   intro:
     "An Information Technology student passionate about building modern web applications, exploring emerging technologies, and transforming ideas into functional digital experiences.",
@@ -28,6 +30,7 @@ export const socials = [
 ];
 
 export const about = {
+  headline: "A student builder who learns by shipping.",
   paragraphs: [
     "I'm a Bachelor of Science in Information Technology student who enjoys turning everyday problems into working software. I like understanding how a system fits together, from the interface a person taps to the database behind it.",
     "Right now I'm building my foundation in web development, databases, and API design, and practising by building small, practical tools for real use cases such as retail operations and sports.",
@@ -46,37 +49,38 @@ export const about = {
   ],
 };
 
-// icon keys map to components in Skills.jsx
+// icon keys map to components in components/techIcons.js
+// orbit: "outer" or "inner" puts the logo on that ring around your photo
 export const skillGroups = [
   {
     title: "Frontend Development",
     items: [
-      { name: "HTML5", icon: "html" },
-      { name: "CSS3", icon: "css" },
-      { name: "JavaScript", icon: "js" },
-      { name: "React.js", icon: "react" },
-      { name: "Tailwind CSS", icon: "tailwind" },
+      { name: "HTML5", icon: "html", orbit: "inner" },
+      { name: "CSS3", icon: "css", orbit: "inner" },
+      { name: "JavaScript", icon: "js", orbit: "outer" },
+      { name: "React.js", icon: "react", orbit: "outer" },
+      { name: "Tailwind CSS", icon: "tailwind", orbit: "outer" },
     ],
   },
   {
     title: "Backend Development",
     items: [
-      { name: "Node.js", icon: "node" },
-      { name: "Express.js", icon: "express" },
+      { name: "Node.js", icon: "node", orbit: "outer" },
+      { name: "Express.js", icon: "express", orbit: "inner" },
       { name: "REST APIs", icon: "api" },
     ],
   },
   {
     title: "Database Management",
     items: [
-      { name: "PostgreSQL", icon: "postgres" },
-      { name: "Supabase", icon: "supabase" },
+      { name: "PostgreSQL", icon: "postgres", orbit: "outer" },
+      { name: "Supabase", icon: "supabase", orbit: "inner" },
     ],
   },
   {
     title: "Tools & Environment",
     items: [
-      { name: "Git", icon: "git" },
+      { name: "Git", icon: "git", orbit: "outer" },
       { name: "GitHub", icon: "github" },
       { name: "VS Code", icon: "vscode" },
     ],
@@ -170,8 +174,8 @@ export const education = {
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Skills", href: "#skills" },
-  { label: "About Me", href: "#about" },
   { label: "Projects", href: "#projects" },
+  { label: "About Me", href: "#about" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

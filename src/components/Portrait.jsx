@@ -3,7 +3,7 @@ import { UserRound } from "lucide-react";
 import { profile } from "../data/portfolio";
 
 // The portrait starts underexposed, then the phone's flash "fires" and the
-// photo develops. Hovering takes another shot and brings in the colour.
+// photo develops. Hovering takes another shot.
 // The flash position is set by --flash-x / --flash-y in index.css: update it
 // if you replace the photo.
 export default function Portrait() {
@@ -22,7 +22,7 @@ export default function Portrait() {
   return (
     <div
       onMouseEnter={shoot}
-      className="portrait relative w-[80%] max-w-[26rem] md:w-[100%] aspect-square"
+      className="portrait relative w-[100%] aspect-square"
     >
       <div
         aria-hidden
@@ -30,7 +30,7 @@ export default function Portrait() {
       />
       <div
         aria-hidden
-        className="absolute inset-[8%] rounded-full bg-brand/20 blur-[3rem]"
+        className="breathe absolute -inset-[10%] rounded-full bg-brand/40 blur-[4rem]"
       />
 
       {imgOk ? (
@@ -46,7 +46,7 @@ export default function Portrait() {
                 setLoaded(true);
               }}
               onError={() => setImgOk(false)}
-              className="w-full h-full rounded-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
+              className="w-full h-full rounded-full object-cover object-top"
             />
           </div>
           {loaded && (
@@ -74,7 +74,7 @@ export default function Portrait() {
 
       <div
         aria-hidden
-        className="absolute inset-0 rounded-full shadow-[inset_0_-3rem_4rem_-2rem_rgba(255,107,0,.45)] pointer-events-none"
+        className="absolute inset-0 rounded-full border-[2px] border-brand2/70 pointer-events-none"
       />
     </div>
   );

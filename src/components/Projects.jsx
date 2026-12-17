@@ -162,93 +162,63 @@ function Modal({ p, onClose }) {
   );
 }
 
-// The first project in portfolio.js gets the full-width showcase. So does the
-// second when there are only two, since a lone card would leave half a row empty.
-const Showcase = ({ p, onOpen }) => (
-  <article className="rise card group overflow-hidden md:col-span-2 grid lg:grid-cols-[58%_42%] transition-colors duration-300 hover:border-brand/70">
-    <button
-      onClick={onOpen}
-      aria-label={`View details of ${p.name}`}
-      className="relative block overflow-hidden bg-gradient-to-br from-brand/30 via-bg2 to-bg2 p-[6%] pb-0 lg:pr-0 min-h-[15rem] sm:min-h-[24rem]"
-    >
-      <Thumb
-        p={p}
-        className="absolute left-[6%] top-[12%] !w-[88%] lg:!w-[100%] aspect-[16/10] rounded-[0.75rem] shadow-2xl transition-transform duration-700 ease-out group-hover:-translate-y-[0.5rem]"
-      />
-      {p.imageMobile && (
-        <img
-          src={p.imageMobile}
-          alt={`${p.name} on a phone`}
-          loading="lazy"
-          className="absolute right-[7%] top-[30%] w-[24%] rounded-[1rem] border-[4px] border-bg shadow-2xl transition-transform duration-700 ease-out group-hover:-translate-y-[1.5rem]"
-        />
-      )}
-    </button>
-    <div className="p-[8%] space-y-[1.25rem]">
-      <h3 className="font-display text-[1.75rem] font-semibold leading-snug">
-        {p.name}
-      </h3>
-      <p className="leading-relaxed text-muted">{p.summary}</p>
-      <Features items={p.features} />
-      <Badges items={p.stack} />
-      <Links p={p} />
+const Card = ({ p, i, onOpen }) => (
+  <div className="rise" style={{ "--i": i % 2 }}>
+    <article className="card group h-[100%] flex flex-col overflow-hidden p-[0.75rem] transition duration-300 hover:-translate-y-[0.35rem] hover:border-brand/70 hover:shadow-[0_1.5rem_3rem_-1.5rem_rgba(255,107,0,.4)]">
       <button
         onClick={onOpen}
-        className="inline-flex items-center gap-[0.35rem] text-[0.95rem] text-brand2 hover:underline underline-offset-4"
+        aria-label={`View details of ${p.name}`}
+        className="relative block w-[100%] aspect-[56/39] overflow-hidden rounded-[1.4rem] bg-[#1B0E05]"
       >
-        Read more about {p.name}
-        <ArrowUpRight size={16} aria-hidden />
+        <span
+          aria-hidden
+          className="absolute left-[25%] top-[10%] w-[60%] aspect-square rounded-full bg-brand/45 blur-[4rem]"
+        />
+        <Thumb
+          p={p}
+          className="absolute left-[6%] top-[13%] !w-[84%] aspect-[16/10] rounded-[0.75rem] border-[1px] border-white/15 -rotate-3 transition-transform duration-700 ease-out group-hover:-rotate-1 group-hover:scale-[1.04]"
+        />
+        {p.imageMobile && (
+          <img
+            src={p.imageMobile}
+            alt=""
+            loading="lazy"
+            className="absolute right-[4%] top-[25%] w-[24%] rounded-[1rem] border-[1px] border-white/15 shadow-2xl rotate-6 transition-transform duration-700 ease-out group-hover:rotate-3 group-hover:-translate-y-[0.75rem]"
+          />
+        )}
       </button>
-    </div>
-  </article>
-);
-
-const Card = ({ p, i, onOpen }) => (
-  <article
-    style={{ "--i": i % 2 }}
-    className="rise card group overflow-hidden transition duration-300 hover:-translate-y-[0.35rem] hover:border-brand/70 hover:shadow-[0_1.5rem_3rem_-1.5rem_rgba(255,107,0,.35)]"
-  >
-    <button
-      onClick={onOpen}
-      className="block w-[100%] text-left"
-      aria-label={`View details of ${p.name}`}
-    >
-      <Thumb
-        p={p}
-        className="h-[12rem] transition-[object-position] duration-1000 ease-in-out group-hover:object-bottom"
-      />
-      <div className="p-[6%] space-y-[1rem]">
-        <div className="flex items-start justify-between gap-[1rem]">
-          <h3 className="font-display text-[1.25rem] font-semibold leading-snug">
-            {p.name}
-          </h3>
-          <ArrowUpRight className="shrink-0 text-muted transition duration-300 group-hover:text-brand2 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
-        </div>
-        <p className="text-[0.95rem] leading-relaxed text-muted">{p.summary}</p>
+      <div className="flex flex-1 flex-col gap-[1.15rem] p-[1.15rem] pt-[1.75rem]">
+        <h3 className="font-display text-[1.75rem] sm:text-[2.25rem] font-semibold leading-tight tracking-tight">
+          {p.name}
+        </h3>
+        <p className="leading-relaxed text-muted">{p.summary}</p>
         <Badges items={p.stack} />
+        <div className="mt-auto space-y-[1rem] pt-[0.25rem]">
+          <Links p={p} />
+          <button
+            onClick={onOpen}
+            className="inline-flex items-center gap-[0.35rem] text-[0.95rem] text-brand2 hover:underline underline-offset-4"
+          >
+            Read more about {p.name}
+            <ArrowUpRight size={16} aria-hidden />
+          </button>
+        </div>
       </div>
-    </button>
-    <div className="px-[6%] pb-[6%]">
-      <Links p={p} />
-    </div>
-  </article>
+    </article>
+  </div>
 );
 
 export default function Projects() {
   const [sel, setSel] = useState(null);
-  const showcased = projects.length === 2 ? 2 : 1;
-  const rest = projects.slice(showcased);
   return (
     <Section
       id="projects"
+      tag="Work"
       title={projects.length > 1 ? "Featured Projects" : "Featured Project"}
       subtitle="Built to solve a real-world problem, and to learn by shipping."
     >
       <div className="grid gap-[1.5rem] md:grid-cols-2">
-        {projects.slice(0, showcased).map((p) => (
-          <Showcase key={p.id} p={p} onOpen={() => setSel(p)} />
-        ))}
-        {rest.map((p, i) => (
+        {projects.map((p, i) => (
           <Card key={p.id} p={p} i={i} onOpen={() => setSel(p)} />
         ))}
       </div>

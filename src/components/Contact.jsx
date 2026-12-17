@@ -1,60 +1,64 @@
-import { ArrowUpRight, Facebook, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { profile, socials } from "../data/portfolio";
-import Section from "./Section";
+import useReveal from "../hooks/useReveal";
 
-const icons = { github: Github, linkedin: Linkedin, facebook: Facebook };
-
-const arrow =
-  "shrink-0 text-muted transition duration-300 group-hover:text-brand2 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]";
+const half = Array.from({ length: 3 }, (_, i) => (
+  <span key={i} className="flex items-center">
+    Let's work together
+    <span className="mx-[0.45em] text-[0.7em] text-brand2">✦</span>
+  </span>
+));
 
 export default function Contact() {
+  const ref = useReveal();
   return (
-    <Section
+    <section
       id="contact"
-      title="Let's work together"
-      subtitle="Open to internships, collaborations, and learning opportunities. Email me or reach out on any of these."
+      ref={ref}
+      className="relative overflow-hidden py-[5rem]"
     >
-      <div className="grid gap-[1.5rem] md:grid-cols-3">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-[15%] w-[min(38rem,100%)] aspect-square -translate-x-1/2 rounded-full bg-brand/30 blur-[7rem]"
+      />
+      <h2 className="sr-only">Let's work together</h2>
+      {/* Two identical halves, moved by exactly one half, so the loop has no seam. */}
+      <div aria-hidden className="relative overflow-hidden">
+        <div className="marquee flex w-max whitespace-nowrap font-display font-bold uppercase leading-[1.2] tracking-tight text-[clamp(2.5rem,6vw,5.5rem)]">
+          <div className="flex">{half}</div>
+          <div className="flex">{half}</div>
+        </div>
+      </div>
+      <div className="rise relative mt-[2.5rem] flex flex-col items-center gap-[1.5rem] px-[5vw] text-center">
+        <p className="max-w-[34rem] text-[1.1rem] leading-relaxed text-muted">
+          Open to internships, collaborations, and learning opportunities. Email
+          me or reach out on any of these.
+        </p>
         <a
           href={`mailto:${profile.email}`}
-          className="rise card group relative overflow-hidden md:col-span-3 flex items-center justify-between gap-[1rem] bg-gradient-to-br from-brand/25 via-card to-card p-[1.5rem] md:p-[2.5rem] transition-colors duration-300 hover:border-brand"
+          className="btn btn-primary max-w-[100%] !px-[1.25rem] text-[clamp(0.75rem,3.4vw,0.95rem)]"
         >
-          <span className="min-w-0">
-            <span className="flex items-center gap-[0.5rem] text-muted">
-              <Mail size={18} className="text-brand2" aria-hidden />
-              Email me
-            </span>
-            <span className="mt-[0.5rem] block font-display font-semibold text-[clamp(0.85rem,4.1vw,1.1rem)] sm:text-[1.6rem] lg:text-[2rem] [overflow-wrap:anywhere]">
-              {profile.email}
-            </span>
+          <Mail size={18} className="shrink-0" aria-hidden />
+          <span className="min-w-0 [overflow-wrap:anywhere]">
+            {profile.email}
           </span>
-          <ArrowUpRight
-            size={28}
-            className={`hidden sm:block ${arrow}`}
-            aria-hidden
-          />
         </a>
-
-        {socials.map((s, i) => {
-          const Icon = icons[s.icon] || ArrowUpRight;
-          return (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ "--i": i + 1 }}
-              className="rise card group flex items-center gap-[1rem] p-[1.25rem] transition-colors duration-300 hover:border-brand"
-            >
-              <span className="grid shrink-0 place-items-center w-[2.75rem] h-[2.75rem] rounded-full bg-brand/15 text-brand2">
-                <Icon size={20} aria-hidden />
-              </span>
-              <span className="flex-1 font-medium">{s.label}</span>
-              <ArrowUpRight size={20} className={arrow} aria-hidden />
-            </a>
-          );
-        })}
+        <ul className="flex flex-wrap justify-center gap-[0.6rem]">
+          {socials.map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost !px-[1.1rem] !py-[0.55rem] !text-[0.85rem]"
+              >
+                {s.label}
+                <ArrowUpRight size={15} aria-hidden />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -3,17 +3,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "#111111",
-        bg2: "#1B1B1B",
-        card: "#202020",
+        bg: "#070707",
+        bg2: "#0E0E0E",
+        card: "#111111",
         brand: "#FF6B00",
         brand2: "#FF8C42",
         muted: "#A0A0A0",
-        line: "#353535",
+        line: "#262626",
       },
       fontFamily: {
         display: ["Sora", "system-ui", "sans-serif"],
         sans: ["DM Sans", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
       keyframes: {
         drift: {
