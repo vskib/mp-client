@@ -201,6 +201,34 @@ export const projects = [
     github: "https://github.com/vskib/charrete",
     demo: "",
   },
+  {
+    id: "tala-banga",
+    name: "Tala Banga",
+    accent: "#0D7D6C",
+    summary:
+      "An installable attendance system for Barangay Banga, with QR ID cards, PIN-verified clock-ins, duty schedules and attendance reports.",
+    details:
+      "Tala Banga is an installable, offline-capable attendance app built for Barangay Banga in Tinambac. Staff clock in by scanning personalized QR cards and entering a PIN; officers manage people, duty schedules, daily attendance and monthly Form 48 DTRs. The station can keep recording locally after the first online visit. It is still in trial and is not ready for real records: sign-in, approvals, server backups and key DTR cases have not yet been fully validated.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Dexie",
+      "Supabase",
+      "Vite PWA",
+      "QR Scanner",
+      "jsPDF",
+    ],
+    features: [
+      "Personalized QR ID cards with PIN-protected clock-ins",
+      "Works offline after the app's first online visit",
+      "Duty schedules and daily on-time, late, absent and missing-time views",
+      "Monthly attendance reports as CSC Form 48 PDFs",
+      "Append-only attendance log with a record integrity check",
+    ],
+    image: "/images/projects/tala-banga-preview.png",
+    github: "",
+    demo: "https://talabanga.vercel.app",
+  },
 ];
 
 export const education = {
