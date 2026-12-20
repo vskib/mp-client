@@ -22,7 +22,7 @@ export default function Skills() {
         <h2 className="font-display text-[2.25rem] md:text-[3.5rem] font-semibold leading-[1.15] tracking-tight">
           Technical Skills
         </h2>
-        <p className="mx-auto mt-[0.75rem] max-w-[22rem] text-muted leading-relaxed">
+        <p className="mx-auto mt-[0.75rem] max-w-[22rem] text-muted leading-relaxed text-justify">
           The tools and technologies I use to build and learn.
         </p>
       </header>

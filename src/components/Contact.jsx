@@ -75,7 +75,7 @@ export default function Contact() {
                   together
                 </span>
               </h2>
-              <p className="mt-[1.25rem] max-w-[28rem] text-[1.05rem] leading-relaxed text-muted">
+              <p className="mt-[1.25rem] max-w-[28rem] text-[1.05rem] leading-relaxed text-muted text-justify">
                 Open to internships, collaborations, and learning
                 opportunities. Email me or reach out on any of these.
               </p>

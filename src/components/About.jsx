@@ -46,7 +46,7 @@ export default function About() {
   return (
     <Section id="about" tag="About Me" title={about.headline}>
       <div className="grid gap-[2.5rem] lg:grid-cols-[52%_43%] lg:justify-between items-start">
-        <div className="space-y-[1.25rem] leading-relaxed text-muted">
+        <div className="space-y-[1.25rem] leading-relaxed text-muted text-justify">
           {about.paragraphs.map((p, i) => (
             <p key={i} className="rise" style={{ "--i": i }}>
               {p}

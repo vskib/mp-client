@@ -11,7 +11,7 @@ export default function Section({ id, tag, title, subtitle, children }) {
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-[0.75rem] text-[1rem] text-muted leading-relaxed">
+              <p className="mt-[0.75rem] text-[1rem] text-muted leading-relaxed text-justify">
                 {subtitle}
               </p>
             )}

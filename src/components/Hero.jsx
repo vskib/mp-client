@@ -91,7 +91,7 @@ export default function Hero() {
           </p>
           <p
             style={{ "--i": 5 }}
-            className="enter mt-[1rem] max-w-[31rem] leading-relaxed text-muted"
+            className="enter mt-[1rem] max-w-[31rem] leading-relaxed text-muted text-justify"
           >
             {profile.intro}
           </p>

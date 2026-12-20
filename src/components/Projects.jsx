@@ -150,11 +150,11 @@ function Modal({ p, onClose }) {
         </div>
         <div className="p-[6%] space-y-[1.25rem]">
           <h3 className="font-display text-[1.6rem] font-semibold">{p.name}</h3>
-          <p className="text-[1rem] leading-relaxed text-muted">{p.details}</p>
+          <p className="text-[1rem] leading-relaxed text-muted text-justify">{p.details}</p>
           {p.caseStudy?.map((s) => (
             <div key={s.title}>
               <h4 className="mb-[0.5rem] font-medium">{s.title}</h4>
-              <p className="text-[0.95rem] leading-relaxed text-muted">
+              <p className="text-[0.95rem] leading-relaxed text-muted text-justify">
                 {s.body}
               </p>
             </div>
@@ -215,7 +215,7 @@ const Card = ({ p, i, onOpen }) => {
           <h3 className="font-display text-[1.25rem] sm:text-[2rem] lg:text-[2.6rem] font-semibold leading-tight tracking-tight">
             {p.name}
           </h3>
-          <p className="text-[0.8rem] leading-snug text-muted line-clamp-2 sm:text-base sm:leading-relaxed lg:line-clamp-none">
+          <p className="text-[0.8rem] leading-snug text-muted text-justify line-clamp-2 sm:text-base sm:leading-relaxed lg:line-clamp-none">
             {p.summary}
           </p>
           <ul className="hidden lg:block space-y-[0.55rem] text-[0.9rem]">
