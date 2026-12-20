@@ -170,6 +170,37 @@ export const projects = [
     github: "https://github.com/vskib/arachnex",
     demo: "https://arachnex.vercel.app/",
   },
+  {
+    id: "charrette",
+    name: "Charrette",
+    accent: "#B04125",
+    summary:
+      "An Android app for architecture students that keeps a studio project in one place, from the first site visit to the final plates. The main tools work without internet.",
+    details:
+      "In architecture, a charrette is the intense push to finish a design before the deadline. The app organizes that push: what must be submitted, what was found on the site, and how the sun moves over it. Plates, site notes and the sun study belong to the same project and are stored on the phone, so weak or no signal on site doesn't stop the work. No account is needed; one is only used for the optional cloud backup of text data.",
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "NativeWind",
+      "SQLite",
+      "Supabase",
+      "MapLibre",
+    ],
+    features: [
+      "Plate checklists, deadlines and print-time reminders",
+      "Site journal with photos, voice notes, sketches and notes",
+      "Sun path and shadow direction for any place, date and time",
+      "Camera view of the sun's path while on the site",
+      "Draw arrows, dimensions and labels on site photos",
+      "Map of site entries, and a site analysis sheet to share",
+      "Backup file with everything, plus optional cloud backup of text",
+    ],
+    image: "/images/projects/charrette-screens.webp",
+    imageMobile: "/images/projects/charrette-sun.webp",
+    github: "https://github.com/vskib/charrete",
+    demo: "",
+  },
 ];
 
 export const education = {
