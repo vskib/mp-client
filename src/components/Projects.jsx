@@ -1,105 +1,124 @@
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { LazyMotion, MotionConfig } from "motion/react";
-import { projects } from "../data/portfolio";
+import { projectFilters, projects } from "../data/portfolio";
 import useProjectParam from "../hooks/useProjectParam";
 import { loadMotion } from "../lib/loadMotion";
+import { onProjectRequest } from "../lib/openProject";
 import ProjectDialog from "./ProjectDialog";
 import Section from "./Section";
-import { Badges, Links, Thumb } from "./projectParts";
+import { Links, Thumb } from "./projectParts";
 
 const ids = projects.map((p) => p.id);
 
-const Card = ({ p, i, onOpen }) => {
-  const flip = i % 2 === 1;
-  const accent = p.accent || "#FF6B00";
-  return (
-    <div className="rise">
-      <article
-        style={{ "--accent": accent }}
-        className={`card group grid overflow-hidden p-[0.5rem] sm:p-[0.75rem] lg:items-center transition duration-500 hover:border-[var(--accent)] ${flip ? "lg:grid-cols-[43%_57%]" : "lg:grid-cols-[57%_43%]"}`}
+// Wide and narrow cards take turns: 7+5, then 5+7. A last card alone fills its row.
+const span = (i, count) =>
+  i === count - 1 && i % 2 === 0
+    ? "lg:col-span-12"
+    : i % 4 === 0 || i % 4 === 3
+      ? "lg:col-span-7"
+      : "lg:col-span-5";
+
+const Card = ({ p, className, narrow, onOpen }) => (
+  <div className={`rise min-w-0 ${className}`}>
+    <article
+      style={{ "--accent": p.accent }}
+      className="card group flex h-[100%] flex-col overflow-hidden transition-colors duration-500 hover:border-[var(--accent)]"
+    >
+      <button
+        data-project={p.id}
+        onClick={onOpen}
+        aria-label={`View details of ${p.name}`}
+        className="relative block h-[15rem] w-[100%] overflow-hidden rounded-t-[1.7rem] bg-[var(--accent)] focus-visible:outline-offset-[-4px] sm:h-[21rem]"
       >
-        <button
-          data-project={p.id}
-          onClick={onOpen}
-          aria-label={`View details of ${p.name}`}
-          className={`relative block w-[100%] aspect-[16/9] lg:aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-bg2 ${flip ? "lg:order-2" : ""}`}
-        >
-          <span
-            aria-hidden
-            className="absolute inset-0 opacity-30"
-            style={{
-              background: `radial-gradient(circle at 60% 40%, ${accent}, transparent 75%)`,
-            }}
+        <span
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-br from-white/15 to-black/60"
+        />
+        <Thumb
+          p={p}
+          className="absolute left-[7%] top-[12%] !w-[36rem] !max-w-[86%] rounded-[0.8rem] !object-left-top shadow-2xl transition-transform duration-700 ease-out group-hover:-translate-y-[0.6rem] max-sm:aspect-[16/11] sm:h-[22rem]"
+        />
+        {p.imageMobile && (
+          <img
+            src={p.imageMobile}
+            alt=""
+            loading="lazy"
+            className={`${narrow ? "lg:hidden" : ""} absolute right-[5%] top-[30%] w-[6.5rem] rounded-[0.9rem] border-[3px] border-[#111] shadow-2xl transition-transform duration-700 ease-out group-hover:-translate-y-[1.6rem] sm:w-[9.5rem]`}
           />
-          <Thumb
-            p={p}
-            className="absolute left-[6%] top-[15%] !w-[82%] aspect-[16/10] rounded-[0.75rem] border-[1px] border-white/15 shadow-2xl -rotate-3 transition-transform duration-700 ease-out group-hover:-rotate-1 group-hover:scale-[1.03]"
-          />
-          {p.imageMobile && (
-            <img
-              src={p.imageMobile}
-              alt=""
-              loading="lazy"
-              className="absolute right-[5%] top-[19%] w-[25%] rounded-[1rem] border-[1px] border-white/20 shadow-2xl rotate-6 transition-transform duration-700 ease-out group-hover:rotate-3 group-hover:-translate-y-[0.75rem]"
-            />
-          )}
-        </button>
-        <div className="space-y-[0.5rem] p-[0.55rem] sm:space-y-[0.75rem] sm:p-[1.15rem] sm:py-[1.25rem] lg:space-y-[1.25rem] lg:p-[2rem]">
-          <p className="hidden lg:block font-mono text-[0.85rem] text-brand2">
-            {String(i + 1).padStart(2, "0")}
-          </p>
-          <h3 className="font-display text-[1.25rem] sm:text-[2rem] lg:text-[2.6rem] font-semibold leading-tight tracking-tight">
-            {p.name}
-          </h3>
-          <p className="text-[0.8rem] leading-snug text-muted text-justify line-clamp-2 sm:text-base sm:leading-relaxed lg:line-clamp-none">
-            {p.summary}
-          </p>
-          <ul className="hidden lg:block space-y-[0.55rem] text-[0.9rem]">
-            {p.features.slice(0, 4).map((f) => (
-              <li key={f} className="flex gap-[0.65rem]">
-                <span aria-hidden className="text-brand2">
-                  ✦
-                </span>
-                {f}
-              </li>
-            ))}
-          </ul>
-          <Badges items={p.stack} compact />
-          <div className="flex flex-wrap items-center gap-x-[0.75rem] gap-y-[0.5rem]">
-            <Links p={p} compact />
-            <button
-              onClick={onOpen}
-              className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-[0.25rem] text-[0.8rem] sm:text-[0.95rem] text-brand2 hover:underline underline-offset-4"
-            >
-              <span className="sm:hidden">Details</span>
-              <span className="hidden sm:inline">
-                {p.caseStudy ? "Read the case study" : `Read more about ${p.name}`}
-              </span>
-              <ArrowUpRight size={14} aria-hidden />
-            </button>
-          </div>
+        )}
+      </button>
+      <div className="flex flex-1 flex-col p-[1.25rem] sm:p-[1.75rem]">
+        <p className="text-[0.88rem] text-brand2">{p.kind}</p>
+        <h3 className="mt-[0.35rem] font-display text-[2.25rem] italic leading-none tracking-[-0.02em] sm:text-[2.75rem]">
+          {p.name}
+        </h3>
+        <p className="mb-[1.5rem] mt-[0.9rem] max-w-[38rem] leading-relaxed text-muted">
+          {p.summary}
+        </p>
+        <div className="mt-auto flex flex-wrap gap-[0.5rem]">
+          <button onClick={onOpen} className="btn btn-primary !px-[0.85rem] sm:!px-[1.1rem]">
+            {p.caseStudy ? "Case study" : "Details"}
+            <span className="sr-only"> of {p.name}</span>
+          </button>
+          <Links p={p} />
         </div>
-      </article>
-    </div>
-  );
-};
+      </div>
+    </article>
+  </div>
+);
 
 export default function Projects() {
   const { id, open, close } = useProjectParam(ids);
   // Stays on screen after the address changes, until it has animated out.
   const [shown, setShown] = useState(null);
   if (id && id !== shown) setShown(id);
+
+  const [filter, setFilter] = useState("all");
+  const list = projects.filter((p) => filter === "all" || p.tags.includes(filter));
+  // The skills section can open a project too. Its card may be filtered out.
+  useEffect(
+    () =>
+      onProjectRequest((next) => {
+        setFilter("all");
+        open(next);
+      }),
+    [open],
+  );
+
   return (
     <Section
       id="projects"
-      tag="Work"
-      title={projects.length > 1 ? "Featured Projects" : "Featured Project"}
-      subtitle="Built to solve a real-world problem, and to learn by shipping."
+      title={
+        <>
+          Things I've <em>built</em>
+        </>
+      }
+      subtitle="Apps made to solve a real-world problem, and to learn by shipping."
+      aside={
+        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-[0.5rem]">
+          {projectFilters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className="chip"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      }
     >
-      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-1 gap-[1rem] lg:gap-[1.75rem]">
-        {projects.map((p, i) => (
-          <Card key={p.id} p={p} i={i} onOpen={() => open(p.id)} />
+      <div className="grid grid-cols-1 gap-[1.25rem] lg:grid-cols-12">
+        {list.map((p, i) => (
+          <Card
+            key={p.id}
+            p={p}
+            className={span(i, list.length)}
+            narrow={span(i, list.length).endsWith("5")}
+            onOpen={() => open(p.id)}
+          />
         ))}
       </div>
       <LazyMotion features={loadMotion} strict>

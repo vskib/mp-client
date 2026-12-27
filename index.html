@@ -8,7 +8,7 @@
       content="Portfolio of James Kiven Burce, an IT student and aspiring full-stack developer. Creator of TindaFlow, a point-of-sale system used by a real store."
     />
     <title>DevKib</title>
-    <meta name="theme-color" content="#070707" />
+    <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -33,11 +33,34 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400&family=Sora:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Before the first paint: the saved theme, and the intro once per visit.
+      try {
+        const root = document.documentElement;
+        if (localStorage.getItem("theme") === "light") {
+          root.dataset.theme = "light";
+          document.querySelector('[name="theme-color"]').content = "#f6f5f2";
+        }
+        if (
+          !sessionStorage.getItem("intro") &&
+          !location.search.includes("project=") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          root.classList.add("intro");
+          sessionStorage.setItem("intro", "1");
+        }
+      } catch {}
+    </script>
   </head>
   <body>
+    <div class="loader" aria-hidden="true">
+      <p class="loader-words"><span>Design</span><span>Build</span><span>Ship</span></p>
+      <p class="loader-count"></p>
+      <i class="loader-bar"></i>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

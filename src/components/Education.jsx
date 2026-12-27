@@ -1,73 +1,83 @@
-import { Award, BadgeCheck, ExternalLink } from "lucide-react";
-import { education as e } from "../data/portfolio";
+import { ArrowUpRight, Award, BadgeCheck, GraduationCap, Target } from "lucide-react";
+import { about, education as e } from "../data/portfolio";
 import Section from "./Section";
 
-const lift =
-  "card h-[100%] p-[1.5rem] transition duration-300 hover:-translate-y-[0.35rem] hover:border-brand/70";
+const cards = [
+  {
+    Icon: GraduationCap,
+    label: e.school,
+    when: e.period,
+    title: e.degree,
+    lines: [
+      e.status,
+      ...(e.coursework.length ? [`Coursework: ${e.coursework.join(", ")}`] : []),
+    ],
+  },
+  {
+    Icon: Award,
+    label: "Academic honors",
+    title: "Dean's Lister",
+    lines: e.achievements.map((a) => a.replace("Dean's Lister – ", "")),
+  },
+  ...e.certifications.map((c) => ({
+    Icon: BadgeCheck,
+    label: "Certification",
+    when: c.date,
+    title: c.name,
+    lines: [c.issuer],
+    href: c.credentialUrl || c.issuerUrl,
+    link: c.credentialUrl ? "View certificate" : "Visit issuer",
+  })),
+  { Icon: Target, label: "Goals", title: "What I'm working toward", lines: about.goals },
+];
 
 export default function Education() {
   return (
     <Section
       id="education"
-      tag={`${e.period}  ·  ${e.status}`}
-      title={e.degree}
-      subtitle={e.school}
+      title={
+        <>
+          Education and <em>milestones</em>
+        </>
+      }
     >
-      {e.coursework.length > 0 && (
-        <p className="rise mb-[1.5rem] text-muted">
-          Relevant coursework: {e.coursework.join(", ")}
-        </p>
-      )}
-      <ul className="grid gap-[1.25rem] sm:grid-cols-2 lg:grid-cols-4">
-        {e.achievements.map((a, i) => {
-          const [title, ...rest] = a.split(" – ");
-          return (
-            <li key={a} className="rise" style={{ "--i": i }}>
-              <div className={lift}>
-                <Award size={32} className="text-brand2" aria-hidden />
-                <h3 className="mt-[1rem] font-display text-[1.15rem] font-semibold leading-snug">
-                  {title}
-                </h3>
-                {rest.length > 0 && (
-                  <p className="mt-[0.5rem] text-[0.9rem] text-muted">
-                    {rest.join(" – ")}
-                  </p>
-                )}
-              </div>
-            </li>
-          );
-        })}
-        {e.certifications.map((c, i) => (
+      {/* Each card sticks a little lower than the one before, so they pile up. */}
+      <ol className="space-y-[1.25rem]">
+        {cards.map(({ Icon, ...c }, i) => (
           <li
-            key={c.name}
-            className="rise"
-            style={{ "--i": e.achievements.length + i }}
+            key={c.title}
+            className="card sticky min-h-[15rem] p-[1.5rem] shadow-[0_-1.5rem_3rem_-1.5rem_rgb(0_0_0/var(--shade))] sm:p-[2.25rem]"
+            style={{ top: `calc(5.5rem + ${i * 0.9}rem)` }}
           >
-            <div
-              className={`${lift} bg-gradient-to-br from-brand/25 via-card to-card`}
-            >
-              <BadgeCheck size={32} className="text-brand2" aria-hidden />
-              <h3 className="mt-[1rem] font-display text-[1.15rem] font-semibold leading-snug">
-                {c.name}
-              </h3>
-              <p className="mt-[0.5rem] text-[0.9rem] text-muted">
-                {c.issuer} · {c.date}
-              </p>
-              {(c.credentialUrl || c.issuerUrl) && (
-                <a
-                  href={c.credentialUrl || c.issuerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-[1rem] inline-flex items-center gap-[0.35rem] text-[0.9rem] text-brand2 hover:underline underline-offset-4"
-                >
-                  {c.credentialUrl ? "View certificate" : "Visit issuer"}
-                  <ExternalLink size={14} aria-hidden />
-                </a>
-              )}
+            <div className="flex flex-wrap items-center justify-between gap-[0.5rem] text-[0.95rem] text-muted">
+              <span className="flex items-center gap-[0.6rem]">
+                <Icon size={19} aria-hidden className="shrink-0 text-brand2" />
+                {c.label}
+              </span>
+              {c.when && <span>{c.when}</span>}
             </div>
+            <h3 className="mt-[1rem] font-display text-[2rem] italic leading-[1.05] tracking-[-0.02em] sm:text-[2.9rem]">
+              {c.title}
+            </h3>
+            <ul className="mt-[1.25rem] space-y-[0.3rem] text-muted">
+              {c.lines.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+            {c.href && (
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost mt-[1.25rem]"
+              >
+                {c.link}
+                <ArrowUpRight size={15} aria-hidden />
+              </a>
+            )}
           </li>
         ))}
-      </ul>
+      </ol>
     </Section>
   );
 }

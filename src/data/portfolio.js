@@ -7,7 +7,9 @@ export const profile = {
   intro:
     "An Information Technology student passionate about building modern web applications, exploring emerging technologies, and transforming ideas into functional digital experiences.",
   tagline: "Building ideas into meaningful digital experiences.",
+  roles: ["3rd-Year IT Student", "Aspiring Full-Stack Dev", "Web & Mobile Builder"], // rotate under your name
   photo: "/images/profile.webp", // large portrait in the hero
+  suit: "/images/profile-spider.webp", // drawn over photo, so both must keep the same size and pose
   avatar: "/images/avatar.webp", // small square crop for the navbar and footer
   resume: "/resume.pdf", // the button appears once client/public/resume.pdf exists
   email: "iamdevkib@yahoo.com",
@@ -49,37 +51,37 @@ export const about = {
 };
 
 // icon keys map to components in components/techIcons.js
-// orbit: "outer" or "inner" puts the logo on that ring around your photo
+// stack: this tool's name in the projects' stack lists, so it can show where it was used
 export const skillGroups = [
   {
-    title: "Frontend Development",
+    title: "Frontend",
     items: [
-      { name: "HTML5", icon: "html", orbit: "inner" },
-      { name: "CSS3", icon: "css", orbit: "inner" },
-      { name: "JavaScript", icon: "js", orbit: "outer" },
-      { name: "React.js", icon: "react", orbit: "outer" },
-      { name: "Tailwind CSS", icon: "tailwind", orbit: "outer" },
+      { name: "HTML5", icon: "html" },
+      { name: "CSS3", icon: "css" },
+      { name: "JavaScript", icon: "js" },
+      { name: "React.js", icon: "react", stack: "React" },
+      { name: "Tailwind CSS", icon: "tailwind", stack: "Tailwind CSS" },
     ],
   },
   {
-    title: "Backend Development",
+    title: "Backend",
     items: [
-      { name: "Node.js", icon: "node", orbit: "outer" },
-      { name: "Express.js", icon: "express", orbit: "inner" },
+      { name: "Node.js", icon: "node", stack: "Node.js" },
+      { name: "Express.js", icon: "express", stack: "Express" },
       { name: "REST APIs", icon: "api" },
     ],
   },
   {
-    title: "Database Management",
+    title: "Database",
     items: [
-      { name: "PostgreSQL", icon: "postgres", orbit: "outer" },
-      { name: "Supabase", icon: "supabase", orbit: "inner" },
+      { name: "PostgreSQL", icon: "postgres", stack: "PostgreSQL" },
+      { name: "Supabase", icon: "supabase", stack: "Supabase" },
     ],
   },
   {
-    title: "Tools & Environment",
+    title: "Tools",
     items: [
-      { name: "Git", icon: "git", orbit: "outer" },
+      { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
       { name: "VS Code", icon: "vscode" },
     ],
@@ -88,9 +90,19 @@ export const skillGroups = [
 
 // Leave github/demo/image as "" until real ones exist. Empty values are hidden.
 // accent is the colour behind the project's screenshots. The first 4 features show on the card.
+// The buttons above the projects. Each project lists the ones it belongs to in "tags".
+export const projectFilters = [
+  { id: "all", label: "All" },
+  { id: "web", label: "Web" },
+  { id: "mobile", label: "Mobile" },
+  { id: "offline", label: "Works offline" },
+];
+
 export const projects = [
   {
     id: "tindaflow",
+    kind: "Full-stack web app",
+    tags: ["web", "offline"],
     name: "TindaFlow",
     accent: "#1F8A4C",
     summary:
@@ -141,6 +153,8 @@ export const projects = [
   },
   {
     id: "diamond-hitters",
+    kind: "Web app",
+    tags: ["web"],
     name: "Diamond Hitters",
     accent: "#0047AB",
     summary:
@@ -164,6 +178,8 @@ export const projects = [
   },
   {
     id: "arachnex",
+    kind: "Web and Android",
+    tags: ["web", "mobile"],
     name: "ARACHNEX",
     accent: "#D11F33",
     summary:
@@ -195,6 +211,8 @@ export const projects = [
   },
   {
     id: "lys",
+    kind: "Installable web app",
+    tags: ["web", "offline"],
     name: "LYS",
     accent: "#A03E00",
     summary:
@@ -224,6 +242,8 @@ export const projects = [
   },
   {
     id: "charrette",
+    kind: "Android app",
+    tags: ["mobile", "offline"],
     name: "Charrette",
     accent: "#B04125",
     summary:
@@ -255,6 +275,8 @@ export const projects = [
   },
   {
     id: "tala-banga",
+    kind: "Installable web app, in trial",
+    tags: ["web", "offline"],
     name: "Tala Banga",
     accent: "#0D7D6C",
     summary:
@@ -286,6 +308,8 @@ export const projects = [
 export const education = {
   degree: "Bachelor of Science in Information Technology",
   school: "Naga College Foundation, Inc.",
+  seal: "/images/ncf-seal.webp", // on the lanyard and ID card
+  lanyard: "NAGA COLLEGE FOUNDATION",
   period: "2024–2028",
   status: "Currently enrolled",
 
@@ -310,9 +334,9 @@ export const education = {
 
 export const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "About Me", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

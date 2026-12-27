@@ -507,6 +507,94 @@ const checks = {
   },
 };
 
+const theme = (page) =>
+  page.evaluate(() => document.documentElement.dataset.theme ?? "dark");
+Object.assign(checks, {
+  intro: async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    const loader = page.locator(".loader");
+    assert.equal(await loader.evaluate((el) => getComputedStyle(el).display), "grid");
+    await loader.waitFor({ state: "hidden" }); // ends by itself
+    await page.reload();
+    assert.equal(
+      await loader.evaluate((el) => getComputedStyle(el).display),
+      "none",
+      "once per visit",
+    );
+    const calm = await visit(browser, url, { reducedMotion: "reduce" });
+    assert.ok(!(await calm.locator(".loader").isVisible()), "not with reduced motion");
+  },
+
+  theme: async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    assert.equal(await theme(page), "dark");
+    await page.getByRole("button", { name: "Switch between dark and light" }).click();
+    await page.waitForFunction(() => document.documentElement.dataset.theme);
+    await page.reload();
+    assert.equal(await theme(page), "light", "remembered");
+    assert.deepEqual(page.problems, []);
+  },
+
+  "tool-opens-filtered-project": async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    await page.getByRole("button", { name: "Mobile", exact: true }).click();
+    assert.equal(await page.locator("#projects article").count(), 2);
+    await page.getByRole("button", { name: /^React\.js/ }).click();
+    await page.locator(".tool-dialog").getByRole("button", { name: /LYS/ }).click();
+    await page.waitForFunction(() => location.search === "?project=lys");
+    await page.keyboard.press("Escape");
+    await dialog(page).waitFor({ state: "detached" });
+    assert.ok(
+      await card(page, "lys").evaluate((el) => el === document.activeElement),
+    );
+  },
+
+  suit: async ({ browser, url }) => {
+    const reach = (page) =>
+      page
+        .locator(".portrait-suit")
+        .evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--r")));
+    const page = await visit(browser, url);
+    const photo = page.locator(".portrait");
+    assert.equal(await reach(page), 0, "hidden at first");
+    await photo.hover();
+    await page.waitForTimeout(700);
+    assert.equal(await reach(page), 150, "shows around the cursor");
+    await photo.click();
+    await page.waitForTimeout(700);
+    assert.ok((await reach(page)) > 1000, "a click shows all of it");
+
+    const phone = await visit(browser, url, touchPhone);
+    await phone.locator(".portrait").scrollIntoViewIfNeeded();
+    await phone.waitForTimeout(1200);
+    const b = await phone.locator(".portrait").boundingBox();
+    const finger = await touch(phone, b.x + 120, b.y + 150);
+    await finger.move(6, 200); // held almost still, so the page doesn't scroll
+    await phone.waitForTimeout(600);
+    assert.equal(await reach(phone), 150, "shows under a finger");
+    await finger.release();
+  },
+
+  "id-card": async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    const id = page.getByRole("button", { name: "Flip my ID card" });
+    await id.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    const { x, y, width } = await id.boundingBox();
+    await page.mouse.move(x + 120, y + 200);
+    await page.mouse.down();
+    await page.mouse.move(x + 260, y + 150, { steps: 10 });
+    await page.waitForTimeout(100);
+    const held = await id.boundingBox();
+    const moved = held.x + held.width / 2 - (x + width / 2); // tilting widens the box
+    assert.ok(moved > 30, `follows the hand: ${moved}`);
+    await page.mouse.up();
+    assert.equal(await id.getAttribute("aria-pressed"), "false", "a drag is no flip");
+    await id.press("Enter");
+    assert.equal(await id.getAttribute("aria-pressed"), "true");
+  },
+});
+
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter((name) => !checks[name]);
 if (unknown.length) throw new Error(`No such check: ${unknown.join(", ")}`);

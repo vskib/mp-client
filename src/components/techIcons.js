@@ -18,12 +18,12 @@ const icons = {
   react: [SiReact, "#61DAFB"],
   tailwind: [SiTailwindcss, "#38BDF8"],
   node: [SiNodedotjs, "#5FA04E"],
-  express: [SiExpress, "#FFFFFF"],
+  express: [SiExpress, "currentColor"],
   api: [Network, "#FF8C42"],
   postgres: [SiPostgresql, "#6E9BD1"],
   supabase: [SiSupabase, "#3ECF8E"],
   git: [SiGit, "#F05032"],
-  github: [Github, "#FFFFFF"],
+  github: [Github, "currentColor"],
   vscode: [Code2, "#3EA6FF"],
 };
 

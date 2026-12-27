@@ -269,7 +269,7 @@ export default function ProjectDialog({
           <button
             onClick={leave}
             aria-label="Close"
-            className="absolute top-[2.2rem] sm:top-[1rem] right-[1rem] grid place-items-center w-[2.75rem] h-[2.75rem] rounded-full bg-bg/90 border-[1px] border-line hover:border-brand"
+            className="absolute top-[2.2rem] sm:top-[1rem] right-[1rem] grid place-items-center w-[2.75rem] h-[2.75rem] rounded-full bg-bg/90 border-[1px] border-line text-fg hover:border-brand"
           >
             <X size={18} />
           </button>
@@ -282,8 +282,8 @@ export default function ProjectDialog({
           aria-label={`About ${p.name}`}
           className="focus-visible:outline-offset-[-3px] min-h-0 overflow-y-auto overscroll-contain space-y-[1.25rem] p-[6%] pb-[max(6%,env(safe-area-inset-bottom))]"
         >
-          <h3 className="font-display text-[1.6rem] font-semibold">{p.name}</h3>
-          <p className="text-[1rem] leading-relaxed text-muted text-justify">
+          <h3 className="font-display italic text-[2.6rem] leading-none">{p.name}</h3>
+          <p className="text-[1rem] leading-relaxed text-muted">
             {p.details}
           </p>
           {p.imageNote && (
@@ -292,7 +292,7 @@ export default function ProjectDialog({
           {p.caseStudy?.map((s) => (
             <div key={s.title}>
               <h4 className="mb-[0.5rem] font-medium">{s.title}</h4>
-              <p className="text-[0.95rem] leading-relaxed text-muted text-justify">
+              <p className="text-[0.95rem] leading-relaxed text-muted">
                 {s.body}
               </p>
             </div>
@@ -305,7 +305,9 @@ export default function ProjectDialog({
             <h4 className="mb-[0.5rem] font-medium">Tech stack</h4>
             <Badges items={p.stack} />
           </div>
-          <Links p={p} />
+          <div className="flex flex-wrap gap-[0.5rem]">
+            <Links p={p} />
+          </div>
         </div>
       </m.div>
     </div>

@@ -20,8 +20,8 @@ export default function App() {
       <Navbar />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
-        <Skills />
         <Projects />
+        <Skills />
         <About />
         <Education />
         <Contact />

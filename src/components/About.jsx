@@ -1,59 +1,58 @@
-import { about } from "../data/portfolio";
-import Section from "./Section";
-import useTyped from "../hooks/useTyped";
+import { about, education, profile, projects } from "../data/portfolio";
+import Lanyard from "./Lanyard";
+import Section, { Title } from "./Section";
 
-const code = `const developer = {
-  studying: "BS Information Technology",
-  focus: ["React", "Node.js", "PostgreSQL"],
-  learning: true,
-  buildNext() {
-    return "something useful";
-  },
-};`;
-
-function Terminal() {
-  const [ref, count] = useTyped(code);
-  return (
-    <div ref={ref} className="rise min-w-0" aria-hidden>
-      <div className="card relative overflow-hidden bg-bg2">
-        <div className="absolute -right-[15%] -bottom-[35%] w-[65%] aspect-square rounded-full bg-brand/25 blur-[4rem]" />
-        <div className="relative flex items-center gap-[0.5rem] px-[1.5rem] pt-[1.5rem]">
-          {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => (
-            <span
-              key={c}
-              className="w-[0.75rem] h-[0.75rem] rounded-full"
-              style={{ background: c }}
-            />
-          ))}
-          <span className="ml-[0.75rem] font-mono text-[0.8rem] text-muted">
-            developer.js
-          </span>
-        </div>
-        <pre className="relative overflow-x-auto p-[1.5rem] pb-[2rem] font-mono text-[0.75rem] sm:text-[0.85rem] leading-[2] text-[#C9C9C9]">
-          {/* The untyped part stays in the layout, so the box never resizes. */}
-          <code>
-            {code.slice(0, count)}
-            <span className="caret" />
-            <span className="invisible">{code.slice(count)}</span>
-          </code>
-        </pre>
-      </div>
-    </div>
-  );
-}
+// Counted from portfolio.js, so they stay true.
+const facts = [
+  ["3rd year", education.degree],
+  [projects.length, "Projects built"],
+  [projects.filter((p) => p.demo).length, "Live demos to try"],
+  [
+    `${education.achievements.filter((a) => a.startsWith("Dean's Lister")).length}×`,
+    "Dean's Lister",
+  ],
+];
 
 export default function About() {
   return (
-    <Section id="about" tag="About Me" title={about.headline}>
-      <div className="grid gap-[2.5rem] lg:grid-cols-[52%_43%] lg:justify-between items-start">
-        <div className="space-y-[1.25rem] leading-relaxed text-muted text-justify">
-          {about.paragraphs.map((p, i) => (
-            <p key={i} className="rise" style={{ "--i": i }}>
-              {p}
-            </p>
-          ))}
+    <Section id="about">
+      <dl className="rise grid grid-cols-2 gap-[0.75rem] lg:grid-cols-4">
+        {facts.map(([value, label]) => (
+          <div key={label} className="card flex flex-col-reverse justify-end p-[1.25rem] sm:p-[1.5rem]">
+            <dt className="mt-[0.75rem] text-[0.95rem] leading-snug text-muted">{label}</dt>
+            <dd className="font-display text-[2.6rem] italic leading-none sm:text-[3.5rem]">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="grid gap-[2rem] lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-[4rem]">
+        <div className="lg:pt-[7rem]">
+          <div className="rise">
+            <Title>
+              A student builder who learns by <em>shipping</em>
+            </Title>
+          </div>
+          <div className="mt-[1.75rem] max-w-[38rem] space-y-[1.1rem] leading-relaxed text-muted">
+            {about.paragraphs.map((p, i) => (
+              <p key={i} className="rise" style={{ "--i": i }}>
+                {p}
+              </p>
+            ))}
+          </div>
+          <div className="rise mt-[1.75rem] flex flex-wrap gap-[0.75rem]">
+            <a href={`mailto:${profile.email}`} className="btn btn-primary">
+              {profile.email}
+            </a>
+          </div>
         </div>
-        <Terminal />
+        {/* First on phones, so it still hangs from the cards above. */}
+        <div className="max-lg:order-first">
+          <Lanyard />
+          <p className="mt-[1rem] text-center text-[0.9rem] text-muted">
+            Drag it to swing, press it to flip.
+          </p>
+        </div>
       </div>
     </Section>
   );
