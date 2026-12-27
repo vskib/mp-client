@@ -151,6 +151,9 @@ function Modal({ p, onClose }) {
         <div className="p-[6%] space-y-[1.25rem]">
           <h3 className="font-display text-[1.6rem] font-semibold">{p.name}</h3>
           <p className="text-[1rem] leading-relaxed text-muted text-justify">{p.details}</p>
+          {p.imageNote && (
+            <p className="text-[0.85rem] text-muted">{p.imageNote}</p>
+          )}
           {p.caseStudy?.map((s) => (
             <div key={s.title}>
               <h4 className="mb-[0.5rem] font-medium">{s.title}</h4>

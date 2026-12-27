@@ -140,6 +140,29 @@ export const projects = [
     demo: "https://tindaflow.vercel.app/",
   },
   {
+    id: "diamond-hitters",
+    name: "Diamond Hitters",
+    accent: "#0047AB",
+    summary:
+      "Tournament registration, live brackets and scoring for a volleyball organization. Teams sign up and pay, organizers run game day, and players see when they play next.",
+    details:
+      "Running a volleyball tournament means tracking sign-ups, payments, courts and scores all at once. Diamond Hitters puts them on one site. Teams register and pay with GCash or cash, and an organizer approves them. On game day, organizers check teams in by scanning their QR tickets, and scorekeepers tap points into a full-screen scoreboard. Players enter their tracking code to see their next match, their results and their road to the final. The live demo opens a sample tournament, so you can look around without an account.",
+    stack: ["React", "Tailwind CSS", "Supabase", "Motion", "Three.js"],
+    features: [
+      "Team registration with GCash receipts or cash",
+      "Live brackets and one schedule across courts",
+      "Scoring that keeps points on weak Wi-Fi and counts each once",
+      "QR tickets for checking in teams",
+      "Waitlists, forfeits, awards and player stats",
+      "Shuffle Game, which draws teams from single players",
+    ],
+    image: "/images/projects/diamond-hitters-wide.webp",
+    imageMobile: "/images/projects/diamond-hitters-phone.webp",
+    imageNote: "Sample data shown", // optional: a line under the details
+    github: "https://github.com/vskib/diahitters",
+    demo: "https://diahittersofficial.vercel.app/demo",
+  },
+  {
     id: "arachnex",
     name: "ARACHNEX",
     accent: "#D11F33",
@@ -169,6 +192,35 @@ export const projects = [
     imageMobile: "/images/projects/arachnex-phone.webp",
     github: "https://github.com/vskib/arachnex",
     demo: "https://arachnex.vercel.app/",
+  },
+  {
+    id: "lys",
+    name: "LYS",
+    accent: "#A03E00",
+    summary:
+      "A daily budget app that shows how much you can still spend each day so your money lasts, even when it arrives in uneven amounts on unknown days.",
+    details:
+      "Most budget apps expect a fixed income on a fixed date. LYS is for money that comes in uneven amounts on unknown days. You log money when it arrives and pick the day it has to last until, and the app holds back bills and savings and works out what is safe to spend today. Expenses can be typed to a cat in a chat, in plain words. It works offline, needs no account, and keeps every record on the phone, with backup files you can export.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Dexie",
+      "Motion",
+      "Vite PWA",
+    ],
+    features: [
+      "A daily amount that adjusts to spending, bills and savings",
+      "More for school days and less for free days",
+      "Cash, GCash, Maya, GoTyme and MariBank wallets",
+      "Log expenses by chatting with Luna, Yuki or Sumi, the app's cats",
+      "Utang, savings goals and bills coming up",
+      "Works offline, with backup files",
+    ],
+    image: "/images/projects/lys-wide.webp",
+    imageMobile: "/images/projects/lys-phone.webp",
+    github: "https://github.com/vskib/yuki",
+    demo: "https://vskib.github.io/yuki/",
   },
   {
     id: "charrette",
