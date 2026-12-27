@@ -9,7 +9,6 @@ export const profile = {
   tagline: "Building ideas into meaningful digital experiences.",
   roles: ["3rd-Year IT Student", "Aspiring Web Developer", "Web App Builder"], // rotate under your name
   photo: "/images/profile.webp", // large portrait in the hero
-  suit: "/images/profile-spider.webp", // drawn over photo, so both must keep the same size and pose
   avatar: "/images/avatar.webp", // small square crop for the navbar and footer
   resume: "/resume.pdf", // the button appears once client/public/resume.pdf exists
   email: "iamdevkib@yahoo.com",

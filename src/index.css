@@ -185,27 +185,6 @@ section[id] {
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.35s ease-out;
 }
-/* The suit is there all along; a hole that follows the cursor uncovers it. */
-.portrait-suit {
-  --r: 0px;
-  mask-image: radial-gradient(
-    circle at var(--mx, 50%) var(--my, 40%),
-    #000 calc(var(--r) * 0.6),
-    transparent var(--r)
-  );
-  transition: --r 0.5s var(--ease-out);
-}
-@property --r {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-.portrait-card.peek .portrait-suit {
-  --r: 150px;
-}
-.portrait-card.locked .portrait-suit {
-  --r: 1400px;
-}
 
 /* The word that changes under the name */
 .role {
@@ -328,8 +307,7 @@ section[id] {
   .portrait-card {
     transform: none;
   }
-  .id-flip,
-  .portrait-suit {
+  .id-flip {
     transition: none;
   }
   *,

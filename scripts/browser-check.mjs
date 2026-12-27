@@ -549,32 +549,6 @@ Object.assign(checks, {
     );
   },
 
-  suit: async ({ browser, url }) => {
-    const reach = (page) =>
-      page
-        .locator(".portrait-suit")
-        .evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--r")));
-    const page = await visit(browser, url);
-    const photo = page.locator(".portrait");
-    assert.equal(await reach(page), 0, "hidden at first");
-    await photo.hover();
-    await page.waitForTimeout(700);
-    assert.equal(await reach(page), 150, "shows around the cursor");
-    await photo.click();
-    await page.waitForTimeout(700);
-    assert.ok((await reach(page)) > 1000, "a click shows all of it");
-
-    const phone = await visit(browser, url, touchPhone);
-    await phone.locator(".portrait").scrollIntoViewIfNeeded();
-    await phone.waitForTimeout(1200);
-    const b = await phone.locator(".portrait").boundingBox();
-    const finger = await touch(phone, b.x + 120, b.y + 150);
-    await finger.move(6, 200); // held almost still, so the page doesn't scroll
-    await phone.waitForTimeout(600);
-    assert.equal(await reach(phone), 150, "shows under a finger");
-    await finger.release();
-  },
-
   "id-card": async ({ browser, url }) => {
     const page = await visit(browser, url);
     const id = page.getByRole("button", { name: "Flip my ID card" });
