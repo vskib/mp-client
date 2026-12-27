@@ -1,187 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  Github,
-  ExternalLink,
-  X,
-  FolderCode,
-  ArrowUpRight,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { LazyMotion, MotionConfig } from "motion/react";
 import { projects } from "../data/portfolio";
 import useProjectParam from "../hooks/useProjectParam";
+import { loadMotion } from "../lib/loadMotion";
+import ProjectDialog from "./ProjectDialog";
 import Section from "./Section";
+import { Badges, Links, Thumb } from "./projectParts";
 
 const ids = projects.map((p) => p.id);
-
-const Thumb = ({ p, className = "" }) =>
-  p.image ? (
-    <img
-      src={p.image}
-      alt={`${p.name} preview`}
-      className={`w-[100%] object-cover object-top ${className}`}
-      loading="lazy"
-    />
-  ) : (
-    <div
-      className={`w-[100%] grid place-items-center bg-gradient-to-br from-brand/25 via-bg2 to-bg ${className}`}
-      role="img"
-      aria-label={`${p.name} preview placeholder`}
-    >
-      <FolderCode size={44} className="text-brand2/70" />
-    </div>
-  );
-
-const Badges = ({ items, compact = false }) => (
-  <ul
-    className={`flex flex-wrap ${compact ? "gap-[0.3rem] sm:gap-[0.5rem]" : "gap-[0.5rem]"}`}
-  >
-    {items.map((t, i) => (
-      <li
-        key={t}
-        className={`rounded-full bg-brand/10 text-brand2 border-[1px] border-brand/30 ${compact ? "px-[0.5rem] py-[0.1rem] text-[0.68rem] sm:px-[0.75rem] sm:py-[0.2rem] sm:text-[0.8rem]" : "px-[0.75rem] py-[0.2rem] text-[0.8rem]"} ${compact && i > 1 ? "hidden sm:list-item" : ""}`}
-      >
-        {t}
-      </li>
-    ))}
-  </ul>
-);
-
-const Features = ({ items }) => (
-  <ul className="list-disc pl-[1.1rem] text-[0.95rem] text-muted space-y-[0.3rem] marker:text-brand">
-    {items.map((f) => (
-      <li key={f}>{f}</li>
-    ))}
-  </ul>
-);
-
-const Links = ({ p, compact = false }) => (
-  <div
-    className={`flex flex-wrap ${compact ? "gap-[0.5rem] text-[0.72rem] sm:gap-[0.75rem] sm:text-[0.9rem]" : "gap-[0.75rem] text-[0.9rem]"}`}
-  >
-    {p.demo && (
-      <a
-        href={p.demo}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`btn btn-primary ${compact ? "min-h-[44px] sm:min-h-0 !px-[0.55rem] !py-[0.3rem] sm:!px-[1.5rem] sm:!py-[0.5rem]" : "!py-[0.5rem]"}`}
-      >
-        <ExternalLink size={16} />
-        Live demo
-      </a>
-    )}
-    {p.github && (
-      <a
-        href={p.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`btn btn-ghost ${compact ? "min-h-[44px] sm:min-h-0 !px-[0.55rem] !py-[0.3rem] sm:!px-[1.5rem] sm:!py-[0.5rem]" : "!py-[0.5rem]"}`}
-      >
-        <Github size={16} />
-        GitHub
-      </a>
-    )}
-    {!p.github && !p.demo && (
-      <span className={`text-muted ${compact ? "hidden sm:inline" : ""}`}>
-        Repository and demo links will be added soon.
-      </span>
-    )}
-  </div>
-);
-
-function Modal({ p, onClose }) {
-  const panel = useRef(null);
-  const [closing, setClosing] = useState(false);
-  const close = () => setClosing(true);
-
-  // Let the exit transition finish before unmounting.
-  useEffect(() => {
-    if (!closing) return;
-    const t = setTimeout(onClose, 180);
-    return () => clearTimeout(t);
-  }, [closing, onClose]);
-
-  // Keep keyboard focus inside the dialog, then return it to the project's card.
-  useEffect(() => {
-    const fromCard = history.state?.project;
-    panel.current.focus();
-    const onKey = (e) => {
-      if (e.key === "Escape") return close();
-      if (e.key !== "Tab") return;
-      const items = panel.current.querySelectorAll("a[href], button");
-      const first = items[0];
-      const last = items[items.length - 1];
-      const at = document.activeElement;
-      if (e.shiftKey && (at === first || at === panel.current)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && at === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-      // A direct link opens the project without passing its card, so scroll there.
-      document
-        .querySelector(`[data-project="${p.id}"]`)
-        ?.focus({ preventScroll: fromCard });
-    };
-  }, [p.id]);
-
-  return (
-    <div
-      className={`dialog-backdrop ${closing ? "closing" : ""} fixed inset-0 z-[60] grid place-items-center bg-black/70 backdrop-blur-sm p-[4%]`}
-      onClick={close}
-    >
-      <div
-        ref={panel}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-label={p.name}
-        onClick={(e) => e.stopPropagation()}
-        className="dialog-panel card w-[100%] max-w-[44rem] max-h-[90vh] overflow-y-auto focus:outline-none"
-      >
-        <div className="relative">
-          <Thumb p={p} className="h-[12rem] sm:h-[18rem]" />
-          <button
-            onClick={close}
-            aria-label="Close"
-            className="absolute top-[1rem] right-[1rem] grid place-items-center w-[2.5rem] h-[2.5rem] rounded-full bg-bg/90 border-[1px] border-line hover:border-brand"
-          >
-            <X size={18} />
-          </button>
-        </div>
-        <div className="p-[6%] space-y-[1.25rem]">
-          <h3 className="font-display text-[1.6rem] font-semibold">{p.name}</h3>
-          <p className="text-[1rem] leading-relaxed text-muted text-justify">{p.details}</p>
-          {p.imageNote && (
-            <p className="text-[0.85rem] text-muted">{p.imageNote}</p>
-          )}
-          {p.caseStudy?.map((s) => (
-            <div key={s.title}>
-              <h4 className="mb-[0.5rem] font-medium">{s.title}</h4>
-              <p className="text-[0.95rem] leading-relaxed text-muted text-justify">
-                {s.body}
-              </p>
-            </div>
-          ))}
-          <div>
-            <h4 className="mb-[0.5rem] font-medium">Key features</h4>
-            <Features items={p.features} />
-          </div>
-          <div>
-            <h4 className="mb-[0.5rem] font-medium">Tech stack</h4>
-            <Badges items={p.stack} />
-          </div>
-          <Links p={p} />
-        </div>
-      </div>
-    </div>
-  );
-}
 
 const Card = ({ p, i, onOpen }) => {
   const flip = i % 2 === 1;
@@ -260,7 +87,9 @@ const Card = ({ p, i, onOpen }) => {
 
 export default function Projects() {
   const { id, open, close } = useProjectParam(ids);
-  const sel = projects.find((p) => p.id === id);
+  // Stays on screen after the address changes, until it has animated out.
+  const [shown, setShown] = useState(null);
+  if (id && id !== shown) setShown(id);
   return (
     <Section
       id="projects"
@@ -273,7 +102,20 @@ export default function Projects() {
           <Card key={p.id} p={p} i={i} onOpen={() => open(p.id)} />
         ))}
       </div>
-      {sel && <Modal key={id} p={sel} onClose={close} />}
+      <LazyMotion features={loadMotion} strict>
+        <MotionConfig reducedMotion="user">
+          {shown && (
+            <ProjectDialog
+              key={shown}
+              p={projects.find((p) => p.id === shown)}
+              open={id === shown}
+              onClose={close}
+              onReopen={() => open(shown)}
+              onExited={() => setShown(null)}
+            />
+          )}
+        </MotionConfig>
+      </LazyMotion>
     </Section>
   );
 }
