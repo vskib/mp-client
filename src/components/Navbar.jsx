@@ -108,7 +108,7 @@ export default function Navbar() {
       >
         <a
           href="#home"
-          className="flex min-h-[2.75rem] items-center px-[1rem] font-display text-[1.45rem] italic leading-none"
+          className="flex min-h-[2.75rem] items-center px-[1rem] type-wide text-[1.15rem] leading-none"
         >
           {profile.brand}
         </a>

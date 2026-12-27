@@ -16,9 +16,8 @@ export default {
         line: v("line"),
       },
       fontFamily: {
-        display: ["Instrument Serif", "Georgia", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        display: ["Anybody", "system-ui", "sans-serif"],
+        sans: ["Atkinson Hyperlegible Next", "system-ui", "sans-serif"],
       },
     },
   },

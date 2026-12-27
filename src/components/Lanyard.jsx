@@ -218,7 +218,7 @@ export default function Lanyard() {
                 className="h-[100%] w-[100%] object-cover object-[60%_50%] grayscale"
               />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04310f] via-[#04310f]/85 to-transparent px-[1.1rem] pb-[1.1rem] pt-[4rem]">
-                <span className="block font-display text-[1.9rem] italic leading-none">
+                <span className="block type-wide text-[1.4rem] leading-[1.05]">
                   {profile.name}
                 </span>
                 <span className="mt-[0.4rem] block text-[0.85rem] text-white/80">

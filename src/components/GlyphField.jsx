@@ -36,7 +36,7 @@ export default function GlyphField() {
       canvas.width = w * ratio;
       canvas.height = h * ratio;
       ctx.scale(ratio, ratio);
-      ctx.font = '12px "JetBrains Mono", monospace';
+      ctx.font = "12px ui-monospace, monospace";
       ctx.textAlign = "center";
       cols = Math.ceil(w / CELL);
       cells = Array.from({ length: cols * Math.ceil(h / CELL) }, () => ({

@@ -20,7 +20,7 @@ function Role() {
       <span
         key={i}
         aria-hidden
-        className="role inline-block font-display text-[1.25em] italic text-brand2"
+        className="role inline-block font-semibold text-brand2"
       >
         {profile.roles[i]}
       </span>
@@ -42,13 +42,18 @@ export default function Hero() {
           )}
           <h1
             style={{ "--i": 1 }}
-            className="enter font-display text-[clamp(4rem,8.8vw,7rem)] italic leading-[0.88] tracking-[-0.035em]"
+            className="enter type-name text-[clamp(2.75rem,15vw,6.9rem)] leading-[0.92] tracking-[-0.03em] lg:text-[clamp(4rem,8vw,6.9rem)]"
           >
-            {profile.name}
+            {/* A line per word, so the lines stay put when the font arrives. */}
+            {profile.name.split(" ").map((word) => (
+              <span key={word} className="block">
+                {word}{" "}
+              </span>
+            ))}
           </h1>
           <p
             style={{ "--i": 3 }}
-            className="enter mt-[1.75rem] text-[1.2rem] font-light text-muted sm:text-[1.5rem]"
+            className="enter mt-[1.75rem] text-[1.2rem] text-muted sm:text-[1.5rem]"
           >
             <Role />{" "}
             <span className="max-sm:block">based in the {profile.location}</span>

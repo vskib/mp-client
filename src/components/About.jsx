@@ -20,7 +20,7 @@ export default function About() {
         {facts.map(([value, label]) => (
           <div key={label} className="card flex flex-col-reverse justify-end p-[1.25rem] sm:p-[1.5rem]">
             <dt className="mt-[0.75rem] text-[0.95rem] leading-snug text-muted">{label}</dt>
-            <dd className="font-display text-[2.6rem] italic leading-none sm:text-[3.5rem]">
+            <dd className="type-head text-[min(6.3vw,2.25rem)] leading-none tracking-[-0.02em] xl:text-[3rem]">
               {value}
             </dd>
           </div>
@@ -30,7 +30,7 @@ export default function About() {
         <div className="lg:pt-[7rem]">
           <div className="rise">
             <Title>
-              A student builder who learns by <em>shipping</em>
+              A student builder who learns by shipping
             </Title>
           </div>
           <div className="mt-[1.75rem] max-w-[38rem] space-y-[1.1rem] leading-relaxed text-muted">

@@ -1,6 +1,5 @@
 import useReveal from "../hooks/useReveal";
 
-/** Wrap a word of the title in <em> to set it in the italic serif. */
 export default function Section({ id, title, subtitle, aside, children }) {
   const ref = useReveal();
   return (
@@ -26,7 +25,7 @@ export default function Section({ id, title, subtitle, aside, children }) {
 }
 
 export const Title = ({ children }) => (
-  <h2 className="text-[2.5rem] font-light leading-[1.05] tracking-[-0.035em] md:text-[4rem] [&_em]:font-display [&_em]:text-[1.1em] [&_em]:font-normal [&_em]:tracking-[-0.02em]">
+  <h2 className="type-head text-[2.25rem] leading-[1.05] tracking-[-0.02em] md:text-[3.5rem]">
     {children}
   </h2>
 );

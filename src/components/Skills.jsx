@@ -93,7 +93,7 @@ export default function Skills() {
         id="skills"
         title={
           <>
-            Tools I <em>build</em> with
+            Tools I build with
           </>
         }
         subtitle="Pick a tool to see the projects I used it in."
@@ -138,7 +138,7 @@ export default function Skills() {
                 <p className="text-[0.9rem] text-muted">{tool.group}</p>
                 <h3
                   id="tool-name"
-                  className="font-display text-[2.5rem] italic leading-none"
+                  className="type-head text-[2rem] leading-[1.05]"
                 >
                   {tool.name}
                 </h3>

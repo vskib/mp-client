@@ -282,7 +282,7 @@ export default function ProjectDialog({
           aria-label={`About ${p.name}`}
           className="focus-visible:outline-offset-[-3px] min-h-0 overflow-y-auto overscroll-contain space-y-[1.25rem] p-[6%] pb-[max(6%,env(safe-area-inset-bottom))]"
         >
-          <h3 className="font-display italic text-[2.6rem] leading-none">{p.name}</h3>
+          <h3 className="type-wide text-[2rem] leading-[1.05]">{p.name}</h3>
           <p className="text-[1rem] leading-relaxed text-muted">
             {p.details}
           </p>

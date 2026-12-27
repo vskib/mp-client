@@ -49,7 +49,7 @@ const Card = ({ p, className, narrow, onOpen }) => (
       </button>
       <div className="flex flex-1 flex-col p-[1.25rem] sm:p-[1.75rem]">
         <p className="text-[0.88rem] text-brand2">{p.kind}</p>
-        <h3 className="mt-[0.35rem] font-display text-[2.25rem] italic leading-none tracking-[-0.02em] sm:text-[2.75rem]">
+        <h3 className="mt-[0.35rem] type-wide text-[1.75rem] leading-[1.05] tracking-[-0.02em] sm:text-[2.2rem]">
           {p.name}
         </h3>
         <p className="mb-[1.5rem] mt-[0.9rem] max-w-[38rem] leading-relaxed text-muted">
@@ -90,7 +90,7 @@ export default function Projects() {
       id="projects"
       title={
         <>
-          Things I've <em>built</em>
+          Things I've built
         </>
       }
       subtitle="Apps made to solve a real-world problem, and to learn by shipping."

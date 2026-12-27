@@ -37,7 +37,7 @@ export default function Education() {
       id="education"
       title={
         <>
-          Education and <em>milestones</em>
+          Education and milestones
         </>
       }
     >
@@ -56,7 +56,7 @@ export default function Education() {
               </span>
               {c.when && <span>{c.when}</span>}
             </div>
-            <h3 className="mt-[1rem] font-display text-[2rem] italic leading-[1.05] tracking-[-0.02em] sm:text-[2.9rem]">
+            <h3 className="mt-[1rem] type-head text-[1.6rem] leading-[1.1] tracking-[-0.02em] sm:text-[2.4rem]">
               {c.title}
             </h3>
             <ul className="mt-[1.25rem] space-y-[0.3rem] text-muted">

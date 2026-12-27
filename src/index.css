@@ -105,7 +105,7 @@ section[id] {
 }
 .loader-words {
   display: grid;
-  @apply font-display italic text-[3.5rem];
+  @apply type-wide text-[3rem];
 }
 .loader-words span {
   grid-area: 1/1;
@@ -137,7 +137,7 @@ section[id] {
   bottom: 3.5rem;
   counter-reset: n var(--count);
   animation: count 1.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  @apply font-display text-[6rem] leading-none;
+  @apply type-wide text-[5rem] leading-none;
 }
 .loader-count::after {
   content: counter(n, decimal-leading-zero);
@@ -273,6 +273,25 @@ section[id] {
 
 /* In the components layer so utilities such as "hidden" can override it. */
 @layer components {
+  /* Headings share one font. Its width sets how loud each one is. */
+  .type-name,
+  .type-wide,
+  .type-head,
+  .type-narrow {
+    @apply font-display;
+    font-weight: 750;
+  }
+  .type-name {
+    font-weight: 850;
+    font-stretch: 150%;
+  }
+  .type-wide {
+    font-stretch: 115%;
+  }
+  .type-narrow {
+    font-weight: 700;
+    font-stretch: 80%;
+  }
   .btn {
     @apply inline-flex min-h-[2.75rem] items-center justify-center gap-[0.5rem] rounded-full px-[1.35rem] text-[0.92rem] font-medium transition duration-300 active:scale-[0.97];
   }
