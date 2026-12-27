@@ -3,11 +3,11 @@ export const profile = {
   name: "James Kiven Burce",
   brand: "devkib", // logo text in the navbar
   status: "", // badge above your name; "" hides it
-  headline: "3rd Year IT Student | Aspiring Full-Stack Developer",
+  headline: "3rd Year IT Student | Aspiring Web Developer",
   intro:
     "An Information Technology student passionate about building modern web applications, exploring emerging technologies, and transforming ideas into functional digital experiences.",
   tagline: "Building ideas into meaningful digital experiences.",
-  roles: ["3rd-Year IT Student", "Aspiring Full-Stack Dev", "Web & Mobile Builder"], // rotate under your name
+  roles: ["3rd-Year IT Student", "Aspiring Web Developer", "Web App Builder"], // rotate under your name
   photo: "/images/profile.webp", // large portrait in the hero
   suit: "/images/profile-spider.webp", // drawn over photo, so both must keep the same size and pose
   avatar: "/images/avatar.webp", // small square crop for the navbar and footer
@@ -35,18 +35,18 @@ export const about = {
   paragraphs: [
     "I'm a Bachelor of Science in Information Technology student who enjoys turning everyday problems into working software. I like understanding how a system fits together, from the interface a person taps to the database behind it.",
     "Right now I'm building my foundation in web development, databases, and API design, and practising by building small, practical tools for real use cases such as retail operations and sports.",
-    "My goal is to grow into a full-stack software engineer who ships reliable, well-designed products, and I'm looking for internships and learning opportunities that help me get there.",
+    "My goal is to grow into a web developer who ships fast, reliable and well-designed web apps, and I'm looking for internships and learning opportunities that help me get there.",
   ],
   interests: [
-    "Full-stack web development",
+    "Web development",
     "Database design",
-    "Mobile apps",
+    "Installable web apps (PWAs)",
     "Emerging technologies",
   ],
   goals: [
-    "Land an internship in software development",
-    "Build and deploy production-ready apps",
-    "Deepen backend and database skills",
+    "Land a web development internship",
+    "Build and deploy production-ready web apps",
+    "Deepen my frontend, API and database skills",
   ],
 };
 
@@ -101,7 +101,7 @@ export const projectFilters = [
 export const projects = [
   {
     id: "tindaflow",
-    kind: "Full-stack web app",
+    kind: "Web app",
     tags: ["web", "offline"],
     name: "TindaFlow",
     accent: "#1F8A4C",
