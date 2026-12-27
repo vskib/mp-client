@@ -31,6 +31,13 @@ async function visit(browser, url, { path = "/", before, ...options } = {}) {
 const opacity = (locator) =>
   locator.evaluate((el) => Number(getComputedStyle(el).opacity));
 
+const dialog = (page) => page.getByRole("dialog");
+const place = (page) =>
+  page.evaluate(() => location.pathname + location.search + location.hash);
+const card = (page, id) => page.locator(`[data-project="${id}"]`);
+const isPortfolio = async (page) =>
+  assert.equal(await page.locator("h1").count(), 1, "left the portfolio");
+
 const checks = {
   "no-js": async ({ browser, url }) => {
     const page = await visit(browser, url, { javaScriptEnabled: false });
@@ -113,6 +120,72 @@ const checks = {
       .evaluateAll((els) => els.map((el) => getComputedStyle(el).textWrap));
     assert.ok(wraps.length > 5);
     assert.deepEqual([...new Set(wraps)], ["balance"]);
+  },
+
+  "address-close": async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    const ways = {
+      X: () => page.getByRole("button", { name: "Close" }).click(),
+      Escape: () => page.keyboard.press("Escape"),
+      outside: () => page.mouse.click(5, 400),
+      Back: () => page.goBack(),
+    };
+    for (const [name, close] of Object.entries(ways)) {
+      await card(page, "arachnex").click();
+      await dialog(page).waitFor();
+      assert.equal(await place(page), "/?project=arachnex", name);
+      await close();
+      await dialog(page).waitFor({ state: "detached" });
+      assert.equal(await place(page), "/", name);
+    }
+    await page.goForward();
+    await dialog(page).waitFor();
+    assert.equal(await place(page), "/?project=arachnex");
+  },
+
+  "address-double-close": async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    await card(page, "lys").click();
+    await page.getByRole("button", { name: "Close" }).evaluate((el) => {
+      el.click();
+      el.click();
+    });
+    await dialog(page).waitFor({ state: "detached" });
+    await page.waitForTimeout(500);
+    await isPortfolio(page);
+    assert.equal(await place(page), "/");
+  },
+
+  "address-reload": async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    await card(page, "lys").click();
+    await dialog(page).waitFor();
+    await page.reload();
+    await dialog(page).waitFor();
+    await page.keyboard.press("Escape");
+    await dialog(page).waitFor({ state: "detached" });
+    await isPortfolio(page);
+    assert.equal(await place(page), "/");
+  },
+
+  "address-direct": async ({ browser, url }) => {
+    const page = await visit(browser, url, {
+      path: "/?project=lys&fbclid=x#projects",
+    });
+    await dialog(page).getByText("LYS", { exact: true }).waitFor();
+    assert.deepEqual(page.problems, []);
+    await page.keyboard.press("Escape");
+    await dialog(page).waitFor({ state: "detached" });
+    assert.equal(await place(page), "/?fbclid=x#projects");
+    assert.ok(
+      await card(page, "lys").evaluate((el) => el === document.activeElement),
+    );
+  },
+
+  "address-unknown": async ({ browser, url }) => {
+    const page = await visit(browser, url, { path: "/?project=nope" });
+    await page.waitForFunction(() => location.search === "");
+    assert.equal(await dialog(page).count(), 0);
   },
 };
 

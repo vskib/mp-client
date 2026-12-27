@@ -7,7 +7,10 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { projects } from "../data/portfolio";
+import useProjectParam from "../hooks/useProjectParam";
 import Section from "./Section";
+
+const ids = projects.map((p) => p.id);
 
 const Thumb = ({ p, className = "" }) =>
   p.image ? (
@@ -96,9 +99,9 @@ function Modal({ p, onClose }) {
     return () => clearTimeout(t);
   }, [closing, onClose]);
 
-  // Keep keyboard focus inside the dialog, then return it to the opener.
+  // Keep keyboard focus inside the dialog, then return it to the project's card.
   useEffect(() => {
-    const opener = document.activeElement;
+    const fromCard = history.state?.project;
     panel.current.focus();
     const onKey = (e) => {
       if (e.key === "Escape") return close();
@@ -120,9 +123,12 @@ function Modal({ p, onClose }) {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
-      opener?.focus?.({ preventScroll: true });
+      // A direct link opens the project without passing its card, so scroll there.
+      document
+        .querySelector(`[data-project="${p.id}"]`)
+        ?.focus({ preventScroll: fromCard });
     };
-  }, []);
+  }, [p.id]);
 
   return (
     <div
@@ -187,6 +193,7 @@ const Card = ({ p, i, onOpen }) => {
         className={`card group grid overflow-hidden p-[0.5rem] sm:p-[0.75rem] lg:items-center transition duration-500 hover:border-[var(--accent)] ${flip ? "lg:grid-cols-[43%_57%]" : "lg:grid-cols-[57%_43%]"}`}
       >
         <button
+          data-project={p.id}
           onClick={onOpen}
           aria-label={`View details of ${p.name}`}
           className={`relative block w-[100%] aspect-[16/9] lg:aspect-[4/3] overflow-hidden rounded-[1.4rem] bg-bg2 ${flip ? "lg:order-2" : ""}`}
@@ -252,7 +259,8 @@ const Card = ({ p, i, onOpen }) => {
 };
 
 export default function Projects() {
-  const [sel, setSel] = useState(null);
+  const { id, open, close } = useProjectParam(ids);
+  const sel = projects.find((p) => p.id === id);
   return (
     <Section
       id="projects"
@@ -262,10 +270,10 @@ export default function Projects() {
     >
       <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-1 gap-[1rem] lg:gap-[1.75rem]">
         {projects.map((p, i) => (
-          <Card key={p.id} p={p} i={i} onOpen={() => setSel(p)} />
+          <Card key={p.id} p={p} i={i} onOpen={() => open(p.id)} />
         ))}
       </div>
-      {sel && <Modal p={sel} onClose={() => setSel(null)} />}
+      {sel && <Modal key={id} p={sel} onClose={close} />}
     </Section>
   );
 }
