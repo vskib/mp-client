@@ -12,7 +12,14 @@ import { Badges, Features, Links, Thumb } from "./projectParts";
 
 const REST = { x: 0, y: 0, scale: 1, opacity: 1 };
 const SPRING = { type: "spring", bounce: 0.15, visualDuration: 0.4 };
-const EXIT = { type: "spring", bounce: 0, visualDuration: 0.3 };
+// The rest values end it once it is out of sight, not when it stops creeping.
+const EXIT = {
+  type: "spring",
+  bounce: 0,
+  visualDuration: 0.3,
+  restDelta: 8,
+  restSpeed: 200,
+};
 
 const cardOf = (id) => document.querySelector(`[data-project="${id}"]`);
 
@@ -41,6 +48,7 @@ export default function ProjectDialog({
   onExited,
 }) {
   const panel = useRef(null);
+  const text = useRef(null);
   const phone = usePhone();
   const reduced = useReducedMotion();
   const drag = useDragControls();
@@ -58,6 +66,7 @@ export default function ProjectDialog({
   const dragged = useRef(false);
   // A tap that catches the sheet can end on the backdrop, because the sheet moved.
   const outside = useRef(false);
+  const letGo = useRef(() => {}); // stops listening for the finger to lift
 
   const stop = () => playing.current.forEach((a) => a.stop());
 
@@ -67,11 +76,13 @@ export default function ProjectDialog({
     for (const key in target) values[key].jump(target[key]);
   };
 
-  /** Moves there from wherever the panel is now. Resolves when it arrives. */
+  /** Moves there from wherever the panel is now. Resolves when it arrives, or as
+   *  soon as it has faded out. */
   const glide = (target, transition) => {
     stop();
     const values = { x, y, scale, opacity };
-    playing.current = Object.keys(target).map((key) =>
+    const keys = Object.keys(target);
+    playing.current = keys.map((key) =>
       motionEngine()(
         values[key],
         target[key],
@@ -82,7 +93,9 @@ export default function ProjectDialog({
             : transition,
       ),
     );
-    return Promise.all(playing.current);
+    return target.opacity === 0
+      ? playing.current[keys.indexOf("opacity")]
+      : Promise.all(playing.current);
   };
 
   /** Where the panel sits when it lies over its card, or null if that is off screen. */
@@ -141,16 +154,21 @@ export default function ProjectDialog({
     setClosing(false);
     glide({ x: 0, scale: 1, opacity: 1 }, { duration: 0.15 });
     drag.start(e);
+    letGo.current();
     const release = () => {
+      letGo.current();
+      if (!dragged.current) settle();
+    };
+    letGo.current = () => {
       window.removeEventListener("pointerup", release);
       window.removeEventListener("pointercancel", release);
-      if (!dragged.current) settle();
     };
     window.addEventListener("pointerup", release);
     window.addEventListener("pointercancel", release);
   };
 
   const drop = (_, info) => {
+    if (!panel.current) return; // closed with Escape or Back while held
     const height = panel.current.offsetHeight;
     if (shouldDismiss({ y: y.get(), velocity: info.velocity.y, height })) leave();
     else settle();
@@ -178,11 +196,13 @@ export default function ProjectDialog({
   // Keep keyboard focus inside the dialog, then return it to the project's card.
   useEffect(() => {
     const fromCard = history.state?.project;
-    panel.current.focus({ preventScroll: true });
+    text.current.focus({ preventScroll: true }); // so the arrow keys scroll it
     const onKey = (e) => {
       if (e.key === "Escape") return latest.current.leave();
       if (e.key !== "Tab") return;
-      const items = panel.current.querySelectorAll("a[href], button");
+      const items = panel.current.querySelectorAll(
+        "a[href], button, [data-scroll]",
+      );
       const first = items[0];
       const last = items[items.length - 1];
       const at = document.activeElement;
@@ -202,6 +222,7 @@ export default function ProjectDialog({
     window.addEventListener("resize", onResize);
     document.body.style.overflow = "hidden";
     return () => {
+      letGo.current();
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
       document.body.style.overflow = "";
@@ -254,8 +275,12 @@ export default function ProjectDialog({
           </button>
         </div>
         <div
+          ref={text}
           data-scroll
-          className="min-h-0 overflow-y-auto overscroll-contain space-y-[1.25rem] p-[6%] pb-[max(6%,env(safe-area-inset-bottom))]"
+          tabIndex={0}
+          role="region"
+          aria-label={`About ${p.name}`}
+          className="focus-visible:outline-offset-[-3px] min-h-0 overflow-y-auto overscroll-contain space-y-[1.25rem] p-[6%] pb-[max(6%,env(safe-area-inset-bottom))]"
         >
           <h3 className="font-display text-[1.6rem] font-semibold">{p.name}</h3>
           <p className="text-[1rem] leading-relaxed text-muted text-justify">

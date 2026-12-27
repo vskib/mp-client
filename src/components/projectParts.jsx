@@ -5,6 +5,7 @@ export const Thumb = ({ p, className = "" }) =>
   p.image ? (
     <img
       src={p.image}
+      draggable={false} // the browser's own image drag would stop the sheet's
       alt={`${p.name} preview`}
       className={`w-[100%] object-cover object-top ${className}`}
       loading="lazy"

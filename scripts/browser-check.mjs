@@ -449,6 +449,62 @@ const checks = {
       await card(page, "lys").evaluate((el) => el === document.activeElement),
     );
   },
+
+  "keyboard-scroll": async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    await openLys(page);
+    await page.setViewportSize({ width: 1280, height: 500 });
+    await page.keyboard.press("PageDown");
+    await page.waitForFunction(
+      () => document.querySelector("[data-scroll]").scrollTop > 50,
+    );
+  },
+
+  "next-project-at-once": async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    await openLys(page);
+    // The time from Escape until the page can be clicked again.
+    const ms = await page.evaluate(async () => {
+      const start = performance.now();
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      while (document.querySelector('[role="dialog"]'))
+        await new Promise(requestAnimationFrame);
+      return performance.now() - start;
+    });
+    assert.ok(ms < 420, `blocked for ${Math.round(ms)} ms`);
+  },
+
+  "held-while-closing": async ({ browser, url }) => {
+    for (const dy of [0, 40]) {
+      const page = await visit(browser, url, touchPhone);
+      await openLys(page);
+      const finger = await touch(page, 195, (await box(page)).y + 60);
+      if (dy) await finger.move(dy, 200);
+      await page.keyboard.press("Escape");
+      await dialog(page).waitFor({ state: "detached" });
+      await finger.release();
+      await page.waitForTimeout(500);
+      assert.equal(await place(page), "/", `moved ${dy}px`);
+      assert.deepEqual(page.problems, [], `moved ${dy}px`);
+    }
+  },
+
+  "mouse-drag": async ({ browser, url }) => {
+    const page = await visit(browser, url, { viewport: PHONE });
+    await openLys(page);
+    const { y } = await box(page);
+    await page.mouse.move(150, y + 100);
+    await page.mouse.down();
+    // At a hand's pace: a fast jump is over before the browser starts its own
+    // image drag.
+    for (let dy = 5; dy <= 350; dy += 15) {
+      await page.mouse.move(150, y + 100 + dy);
+      await page.waitForTimeout(25);
+    }
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+    await dialog(page).waitFor({ state: "detached" });
+  },
 };
 
 const wanted = process.argv.slice(2);
