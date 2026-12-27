@@ -7,6 +7,11 @@ html {
 body {
   @apply bg-bg text-white font-sans antialiased overflow-x-hidden;
 }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
 section[id] {
   scroll-margin-top: 6rem;
 }
@@ -284,6 +289,11 @@ section[id] {
   .btn-ghost {
     @apply border-[1px] border-line text-white hover:border-brand hover:text-brand2;
   }
+}
+/* Keeps content clear of a phone's notch and home bar. */
+.safe-x {
+  padding-left: max(5vw, env(safe-area-inset-left));
+  padding-right: max(5vw, env(safe-area-inset-right));
 }
 .card {
   @apply bg-card border-[1px] border-line rounded-[1.75rem];

@@ -52,14 +52,14 @@ const Features = ({ items }) => (
 
 const Links = ({ p, compact = false }) => (
   <div
-    className={`flex flex-wrap ${compact ? "gap-[0.35rem] text-[0.72rem] sm:gap-[0.75rem] sm:text-[0.9rem]" : "gap-[0.75rem] text-[0.9rem]"}`}
+    className={`flex flex-wrap ${compact ? "gap-[0.5rem] text-[0.72rem] sm:gap-[0.75rem] sm:text-[0.9rem]" : "gap-[0.75rem] text-[0.9rem]"}`}
   >
     {p.demo && (
       <a
         href={p.demo}
         target="_blank"
         rel="noopener noreferrer"
-        className={`btn btn-primary ${compact ? "!px-[0.55rem] !py-[0.3rem] sm:!px-[1.5rem] sm:!py-[0.5rem]" : "!py-[0.5rem]"}`}
+        className={`btn btn-primary ${compact ? "min-h-[44px] sm:min-h-0 !px-[0.55rem] !py-[0.3rem] sm:!px-[1.5rem] sm:!py-[0.5rem]" : "!py-[0.5rem]"}`}
       >
         <ExternalLink size={16} />
         Live demo
@@ -70,7 +70,7 @@ const Links = ({ p, compact = false }) => (
         href={p.github}
         target="_blank"
         rel="noopener noreferrer"
-        className={`btn btn-ghost ${compact ? "!px-[0.55rem] !py-[0.3rem] sm:!px-[1.5rem] sm:!py-[0.5rem]" : "!py-[0.5rem]"}`}
+        className={`btn btn-ghost ${compact ? "min-h-[44px] sm:min-h-0 !px-[0.55rem] !py-[0.3rem] sm:!px-[1.5rem] sm:!py-[0.5rem]" : "!py-[0.5rem]"}`}
       >
         <Github size={16} />
         GitHub
@@ -233,7 +233,7 @@ const Card = ({ p, i, onOpen }) => {
             <Links p={p} compact />
             <button
               onClick={onOpen}
-              className="inline-flex items-center gap-[0.25rem] text-[0.8rem] sm:text-[0.95rem] text-brand2 hover:underline underline-offset-4"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-[0.25rem] text-[0.8rem] sm:text-[0.95rem] text-brand2 hover:underline underline-offset-4"
             >
               <span className="sm:hidden">Details</span>
               <span className="hidden sm:inline">

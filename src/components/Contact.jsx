@@ -54,7 +54,7 @@ function CopyButton({ text }) {
 export default function Contact() {
   const ref = useReveal();
   return (
-    <section id="contact" ref={ref} className="px-[5vw] py-[5rem]">
+    <section id="contact" ref={ref} className="safe-x py-[5rem]">
       <div className="rise mx-auto w-[100%] max-w-[75rem]">
         <div className="relative overflow-hidden rounded-[2rem] md:rounded-[2.75rem] border-[1px] border-white/10 bg-gradient-to-br from-[#2A1304] via-card to-bg2 p-[1.5rem] sm:p-[2.5rem] lg:p-[4rem]">
           <div

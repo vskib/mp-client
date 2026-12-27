@@ -2,7 +2,7 @@ import useReveal from "../hooks/useReveal";
 export default function Section({ id, tag, title, subtitle, children }) {
   const ref = useReveal();
   return (
-    <section id={id} className="px-[5vw] py-[5rem]">
+    <section id={id} className="safe-x py-[5rem]">
       <div ref={ref} className="w-[100%] mx-auto max-w-[75rem]">
         {title && (
           <header className="rise mb-[2.5rem] w-[100%] md:w-[60%]">

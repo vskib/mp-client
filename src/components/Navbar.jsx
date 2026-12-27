@@ -40,7 +40,7 @@ export default function Navbar() {
   );
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-[3vw] pt-[1rem]">
+    <header className="fixed top-0 inset-x-0 z-50 pl-[max(3vw,env(safe-area-inset-left))] pr-[max(3vw,env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))]">
       <div
         aria-hidden
         className="scroll-progress absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-brand to-brand2"

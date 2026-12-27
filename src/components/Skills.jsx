@@ -11,7 +11,7 @@ export default function Skills() {
     <section
       id="skills"
       ref={ref}
-      className="relative overflow-hidden px-[5vw] py-[4rem] lg:py-0 lg:h-[46rem] lg:grid lg:place-items-center"
+      className="relative overflow-hidden safe-x py-[4rem] lg:py-0 lg:h-[46rem] lg:grid lg:place-items-center"
     >
       <div
         aria-hidden

@@ -6,7 +6,7 @@ export default function Footer() {
   const [year, setYear] = useState(__BUILD_YEAR__);
   useEffect(() => setYear(new Date().getFullYear()), []);
   return (
-    <footer className="border-t-[1px] border-line px-[5vw] py-[3rem]">
+    <footer className="border-t-[1px] border-line safe-x pt-[3rem] pb-[max(3rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-[75rem] w-[100%] grid gap-[2rem] lg:grid-cols-[1fr_auto_1fr] items-center">
         {/* Profile Photo and Tagline */}
         <div>

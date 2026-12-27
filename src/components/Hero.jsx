@@ -53,7 +53,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden px-[6vw] pt-[7rem] pb-[3rem] lg:min-h-[52rem] flex items-center"
+      className="relative overflow-hidden pl-[max(6vw,env(safe-area-inset-left))] pr-[max(6vw,env(safe-area-inset-right))] pt-[7rem] pb-[3rem] lg:min-h-[52rem] flex items-center"
     >
       <div
         aria-hidden

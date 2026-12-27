@@ -19,6 +19,10 @@ async function visit(browser, url, { path = "/", before, ...options } = {}) {
     if (m.type() === "error" && !m.location().url.includes("/_vercel/"))
       page.problems.push(m.text());
   });
+  // Fallback fonts are used, so a slow connection can't fail a check.
+  await context.route("https://fonts.googleapis.com/**", (route) =>
+    route.fulfill({ contentType: "text/css", body: "" }),
+  );
   await before?.(page);
   await page.goto(url + path);
   return page;
@@ -69,6 +73,46 @@ const checks = {
       const el = [...document.querySelectorAll(".rise")].at(-1);
       return getComputedStyle(el).opacity === "1";
     });
+  },
+
+  "tap-areas": async ({ browser, url }) => {
+    for (const viewport of [{ width: 360, height: 740 }, PHONE]) {
+      const page = await visit(browser, url, { viewport });
+      const found = await page.evaluate(() => {
+        const out = [];
+        for (const card of document.querySelectorAll("#projects article")) {
+          const name = card.querySelector("h3").textContent;
+          const boxes = [...card.querySelectorAll("a, button")]
+            .filter((el) => !el.querySelector("img"))
+            .map((el) => el.getBoundingClientRect());
+          boxes.forEach((a, i) => {
+            if (a.height < 43.9) out.push(`${name}: ${a.height}px tall`);
+            for (const b of boxes.slice(i + 1)) {
+              const gap = Math.max(
+                b.left - a.right,
+                a.left - b.right,
+                b.top - a.bottom,
+                a.top - b.bottom,
+              );
+              if (gap < 7.9) out.push(`${name}: ${gap}px apart`);
+            }
+          });
+        }
+        const root = document.documentElement;
+        if (root.scrollWidth > root.clientWidth) out.push("scrolls sideways");
+        return out;
+      });
+      assert.deepEqual(found, [], `at ${viewport.width}px`);
+    }
+  },
+
+  headlines: async ({ browser, url }) => {
+    const page = await visit(browser, url);
+    const wraps = await page
+      .locator("h1, h2, h3")
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).textWrap));
+    assert.ok(wraps.length > 5);
+    assert.deepEqual([...new Set(wraps)], ["balance"]);
   },
 };
 
