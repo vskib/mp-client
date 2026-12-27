@@ -59,8 +59,12 @@ async function openLys(page) {
   await settled(page);
 }
 
-/** Waits until the dialog has stopped moving. */
+/** Waits until the dialog lies at rest, where nothing moves or scales it. */
 async function settled(page) {
+  await page.waitForFunction(() => {
+    const el = document.querySelector('[role="dialog"]');
+    return el && getComputedStyle(el).transform === "none";
+  });
   let last;
   for (let same = 0; same < 4; ) {
     const b = JSON.stringify(await box(page));
@@ -301,7 +305,8 @@ const checks = {
     await finger.move(350, 200);
     await finger.release();
     await page.waitForTimeout(600);
-    assert.ok(Math.abs((await box(page)).y - rest.y) < 1.5, "stays open");
+    const { y } = await box(page);
+    assert.ok(Math.abs(y - rest.y) < 1.5, `stays open: ${rest.y} to ${y}`);
   },
 
   "sheet-catch": async ({ browser, url }) => {
