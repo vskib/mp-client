@@ -1,7 +1,10 @@
+import { useEffect, useState } from "react";
 import { navLinks, profile, socials } from "../data/portfolio";
 import SocialIcon from "./SocialIcon";
 
 export default function Footer() {
+  const [year, setYear] = useState(__BUILD_YEAR__);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   return (
     <footer className="border-t-[1px] border-line px-[5vw] py-[3rem]">
       <div className="mx-auto max-w-[75rem] w-[100%] grid gap-[2rem] lg:grid-cols-[1fr_auto_1fr] items-center">
@@ -45,7 +48,7 @@ export default function Footer() {
 
       {/* Copyright */}
       <p className="mx-auto mt-[2rem] max-w-[75rem] border-t-[1px] border-line pt-[1.5rem] text-[0.85rem] text-muted">
-        © {new Date().getFullYear()} {profile.name}. All rights reserved.
+        © {year} {profile.name}. All rights reserved.
       </p>
     </footer>
   );

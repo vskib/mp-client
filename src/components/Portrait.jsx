@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UserRound } from "lucide-react";
 import { profile } from "../data/portfolio";
 
@@ -11,6 +11,20 @@ export default function Portrait() {
   const [loaded, setLoaded] = useState(false);
   const [shot, setShot] = useState(0);
   const lastShot = useRef(0);
+  const img = useRef(null);
+
+  const develop = () => {
+    lastShot.current = Date.now();
+    setLoaded(true);
+  };
+
+  // The photo is in the page from the start, so it may have finished (or failed)
+  // before this code ran.
+  useEffect(() => {
+    if (!img.current?.complete) return;
+    if (img.current.naturalWidth) develop();
+    else setImgOk(false);
+  }, []);
 
   const shoot = () => {
     const now = Date.now();
@@ -36,15 +50,13 @@ export default function Portrait() {
       {imgOk ? (
         <>
           <div
-            className={`absolute inset-0 ${loaded ? "portrait-expose" : "opacity-0"}`}
+            className={`absolute inset-0 ${loaded ? "portrait-expose" : ""}`}
           >
             <img
+              ref={img}
               src={profile.photo}
               alt={`Portrait of ${profile.name}`}
-              onLoad={() => {
-                lastShot.current = Date.now();
-                setLoaded(true);
-              }}
+              onLoad={develop}
               onError={() => setImgOk(false)}
               className="w-full h-full rounded-full object-cover object-top"
             />

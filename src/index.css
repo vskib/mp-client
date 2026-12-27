@@ -37,12 +37,11 @@ section[id] {
   }
 }
 
-/* Scroll entrance: see hooks/useReveal.js */
-.rise {
+/* Scroll entrance: see hooks/useReveal.js. Nothing is hidden until that code runs. */
+.rise.wait {
   opacity: 0;
 }
 .rise.in {
-  opacity: 1;
   animation: rise 0.8s var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
@@ -185,12 +184,11 @@ section[id] {
 .timeline::before {
   content: "";
   @apply absolute left-0 inset-y-0 w-[1px] bg-gradient-to-b from-brand to-line;
-  transform: scaleY(0);
   transform-origin: top;
   transition: transform 1.4s var(--ease-out);
 }
-.timeline.in::before {
-  transform: none;
+.timeline.wait::before {
+  transform: scaleY(0);
 }
 
 /* Ambient loops. Each runs on its own element, so it never replaces a
@@ -297,10 +295,10 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .rise {
+  .rise.wait {
     opacity: 1;
   }
-  .timeline::before {
+  .timeline.wait::before {
     transform: none;
     transition: none;
   }
@@ -314,7 +312,7 @@ section[id] {
   }
 }
 @media print {
-  .rise {
+  .rise.wait {
     opacity: 1;
   }
 }

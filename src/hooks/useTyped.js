@@ -1,19 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 
-// Types `text` out once the element scrolls into view.
+// Types `text` out once the element scrolls into view. It starts complete, so it
+// can be read without scripts.
 // Returns [ref, number of characters to show].
 export default function useTyped(text, speed = 14) {
   const ref = useRef(null);
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(text.length);
   useEffect(() => {
     const el = ref.current;
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (!el || reduced || !("IntersectionObserver" in window)) {
-      setCount(text.length);
+    if (
+      !el ||
+      reduced ||
+      !("IntersectionObserver" in window) ||
+      el.getBoundingClientRect().top < window.innerHeight
+    )
       return;
-    }
+    setCount(0);
     let frame;
     const io = new IntersectionObserver(
       ([e]) => {
