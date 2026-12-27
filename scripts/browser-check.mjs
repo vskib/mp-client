@@ -15,7 +15,7 @@ async function visit(browser, url, { path = "/", before, ...options } = {}) {
   page.problems = [];
   page.motionLoaded = new Promise((resolve) =>
     page.on("requestfinished", (r) => {
-      if (r.url().includes("/motionFeatures-")) resolve();
+      if (r.url().includes("/motionFeatures-")) resolve(r.url());
     }),
   );
   page.on("pageerror", (e) => page.problems.push(String(e)));
@@ -45,8 +45,10 @@ const isPortfolio = async (page) =>
 
 /** Waits for Motion's second download, which starts once the page is idle. */
 async function motionReady(page) {
-  await page.motionLoaded;
-  await page.waitForTimeout(400);
+  const file = await page.motionLoaded;
+  // Importing it again waits until the page has run it.
+  await page.evaluate((file) => import(file).then(() => {}), file);
+  await page.waitForTimeout(100);
 }
 
 /** Opens LYS and waits for the opening animation to finish. */
@@ -54,7 +56,18 @@ async function openLys(page) {
   await motionReady(page);
   await card(page, "lys").click();
   await dialog(page).waitFor();
-  await page.waitForTimeout(900);
+  await settled(page);
+}
+
+/** Waits until the dialog has stopped moving. */
+async function settled(page) {
+  let last;
+  for (let same = 0; same < 4; ) {
+    const b = JSON.stringify(await box(page));
+    same = b === last ? same + 1 : 0;
+    last = b;
+    await page.waitForTimeout(60);
+  }
 }
 
 const box = (page) => dialog(page).boundingBox();
@@ -264,7 +277,7 @@ const checks = {
     assert.ok((await box(page)).y > rest.y + 60, "follows the finger");
     await page.waitForTimeout(150); // hold still, so it isn't a flick
     await finger.release();
-    await page.waitForTimeout(900);
+    await settled(page);
     assert.ok(Math.abs((await box(page)).y - rest.y) < 1.5, "springs back");
 
     finger = await touch(page, 195, rest.y + 12);
@@ -301,7 +314,8 @@ const checks = {
       await page.clock.resume();
       await finger.move(-120, 200);
       await finger.release();
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(300);
+      await settled(page);
       assert.equal(await dialog(page).count(), 1, `${way}: stays open`);
       assert.ok(Math.abs((await box(page)).y - rest.y) < 1.5, `${way}: at rest`);
       assert.equal(await place(page), "/?project=lys", way);
@@ -316,7 +330,8 @@ const checks = {
     const finger = await touch(page, 195, (await box(page)).y + 20);
     await page.clock.resume();
     await finger.release();
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(300);
+      await settled(page);
     assert.ok(Math.abs((await box(page)).y - rest.y) < 1.5, "never left stuck");
   },
 
@@ -441,16 +456,28 @@ const server = await preview({
   logLevel: "error",
 });
 const url = `http://127.0.0.1:${server.httpServer.address().port}`;
-const browser = await chromium.launch({ channel: "msedge" });
+const browser = await chromium.launch({
+  channel: "msedge",
+  // Use the graphics card: drawing the blurs without it makes animations crawl.
+  args: ["--enable-gpu", "--ignore-gpu-blocklist"],
+});
 
 let failed = 0;
 const queue = [...names];
 const worker = async () => {
   for (let name; (name = queue.shift()); ) {
     const start = Date.now();
+    // Closed after the check: left open, their animations slow the next ones.
+    const contexts = [];
+    const own = {
+      newContext: async (options) => {
+        contexts.push(await browser.newContext(options));
+        return contexts.at(-1);
+      },
+    };
     try {
       await Promise.race([
-        checks[name]({ browser, url }),
+        checks[name]({ browser: own, url }),
         new Promise((_, reject) =>
           setTimeout(reject, 30_000, new Error("took over 30 s")).unref(),
         ),
@@ -459,11 +486,13 @@ const worker = async () => {
     } catch (e) {
       failed++;
       console.log(`FAIL  ${name}\n      ${e.message.replace(/\n/g, "\n      ")}`);
+    } finally {
+      await Promise.all(contexts.map((c) => c.close()));
     }
   }
 };
-// Four at a time: more would slow the animations being checked.
-await Promise.all(Array.from({ length: 4 }, worker));
+// Three at a time: more would slow the animations being checked.
+await Promise.all(Array.from({ length: 3 }, worker));
 
 await browser.close();
 await server.close();

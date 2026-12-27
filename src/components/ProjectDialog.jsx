@@ -56,6 +56,8 @@ export default function ProjectDialog({
   const run = useRef(0); // an exit that was caught must not finish
   const stage = useRef("open"); // open, closing or closed
   const dragged = useRef(false);
+  // A tap that catches the sheet can end on the backdrop, because the sheet moved.
+  const outside = useRef(false);
 
   const stop = () => playing.current.forEach((a) => a.stop());
 
@@ -130,6 +132,7 @@ export default function ProjectDialog({
 
   // Touching the handle or screenshot takes over from any animation.
   const grab = (e) => {
+    outside.current = false;
     if (!phone || !motionEngine()) return;
     run.current++;
     stage.current = "open";
@@ -211,7 +214,8 @@ export default function ProjectDialog({
     <div className="fixed inset-0 z-[60] grid items-end sm:place-items-center sm:p-[4%]">
       <div
         aria-hidden
-        onClick={leave}
+        onPointerDown={() => (outside.current = true)}
+        onClick={() => outside.current && leave()}
         className={`dialog-backdrop ${closing ? "closing" : ""} absolute inset-0 bg-black/70 backdrop-blur-sm`}
       />
       <m.div
