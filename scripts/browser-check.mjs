@@ -51,7 +51,7 @@ async function motionReady(page) {
   await page.waitForTimeout(100);
 }
 
-/** Opens LYS and waits for the opening animation to finish. */
+/** Opens Loaf and waits for the opening animation to finish. */
 async function openLys(page) {
   await motionReady(page);
   await card(page, "lys").click();
@@ -254,7 +254,7 @@ const checks = {
     const page = await visit(browser, url, {
       path: "/?project=lys&fbclid=x#projects",
     });
-    await dialog(page).getByText("LYS", { exact: true }).waitFor();
+    await dialog(page).getByText("Loaf", { exact: true }).waitFor();
     assert.deepEqual(page.problems, []);
     await page.keyboard.press("Escape");
     await dialog(page).waitFor({ state: "detached" });
@@ -540,7 +540,7 @@ Object.assign(checks, {
     await page.getByRole("button", { name: "Mobile", exact: true }).click();
     assert.equal(await page.locator("#projects article").count(), 2);
     await page.getByRole("button", { name: /^React\.js/ }).click();
-    await page.locator(".tool-dialog").getByRole("button", { name: /LYS/ }).click();
+    await page.locator(".tool-dialog").getByRole("button", { name: /Loaf/ }).click();
     await page.waitForFunction(() => location.search === "?project=lys");
     await page.keyboard.press("Escape");
     await dialog(page).waitFor({ state: "detached" });

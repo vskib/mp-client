@@ -21,7 +21,7 @@ test("every screenshot exists", () => {
 });
 
 test("the new screenshots are under 100 KB", () => {
-  for (const id of ["diamond-hitters", "lys"])
+  for (const id of ["tindaflow", "diamond-hitters", "lys"])
     for (const kind of ["image", "imageMobile"])
       assert.ok(size(byId(id)[kind]) < 100 * 1024);
 });
@@ -34,9 +34,10 @@ test("Diamond Hitters links to its demo and says the data is a sample", () => {
   assert.equal(p.demo, "https://diahittersofficial.vercel.app/demo");
 });
 
-test("LYS links to the address that works", () => {
+test("Loaf keeps its old id and links to the address that works", () => {
   const p = byId("lys");
+  assert.equal(p.name, "Loaf");
   assert.equal(p.accent, "#A03E00");
-  assert.equal(p.github, "https://github.com/vskib/yuki");
-  assert.equal(p.demo, "https://vskib.github.io/yuki/");
+  assert.equal(p.github, "https://github.com/vskib/dailyloaf");
+  assert.equal(p.demo, "https://vskib.github.io/dailyloaf/");
 });

@@ -103,7 +103,7 @@ export const projects = [
     kind: "Web app",
     tags: ["web", "offline"],
     name: "TindaFlow",
-    accent: "#1F8A4C",
+    accent: "#0A7F50",
     summary:
       "A point-of-sale and store manager for Filipino sari-sari stores. Sales, stock, customer credit (utang) and cash in one app that keeps selling without internet. Built solo and used by a real store.",
     details:
@@ -116,6 +116,7 @@ export const projects = [
       "Express",
       "PostgreSQL",
       "Supabase",
+      "Motion",
     ],
     features: [
       "Checkout with barcode scanning, cash, GCash and Maya",
@@ -124,6 +125,7 @@ export const projects = [
       "Stock tracking, with items close to expiry shown first",
       "Owner and cashier accounts, with store hours and owner alerts",
       "Opening cash and end-of-day count of coins and bills",
+      "Undo for removed items and cleared orders",
       "Sales reports in PDF and Excel, plus a full backup download",
     ],
     // optional: extra sections shown in the project's dialog
@@ -209,15 +211,15 @@ export const projects = [
     demo: "https://arachnex.vercel.app/",
   },
   {
-    id: "lys",
+    id: "lys", // the app's first name, kept so that shared links (?project=lys) still work
     kind: "Installable web app",
     tags: ["web", "offline"],
-    name: "LYS",
+    name: "Loaf",
     accent: "#A03E00",
     summary:
       "A daily budget app that shows how much you can still spend each day so your money lasts, even when it arrives in uneven amounts on unknown days.",
     details:
-      "Most budget apps expect a fixed income on a fixed date. LYS is for money that comes in uneven amounts on unknown days. You log money when it arrives and pick the day it has to last until, and the app holds back bills and savings and works out what is safe to spend today. Expenses can be typed to a cat in a chat, in plain words. It works offline, needs no account, and keeps every record on the phone, with backup files you can export.",
+      "Most budget apps expect a fixed income on a fixed date. Loaf is for money that comes in uneven amounts on unknown days. You log money when it arrives and pick the day it has to last until, and the app holds back bills and savings and works out what is safe to spend today. It draws the days ahead as slices of bread, and today's slice gets eaten as you spend. You can also chat with a cat in plain words, to log an expense or to ask where the money went and whether it will last. It works offline, needs no account, and keeps every record on the phone, with backups you can protect with a password.",
     stack: [
       "React",
       "TypeScript",
@@ -229,15 +231,17 @@ export const projects = [
     features: [
       "A daily amount that adjusts to spending, bills and savings",
       "More for school days and less for free days",
-      "Cash, GCash, Maya, GoTyme and MariBank wallets",
-      "Log expenses by chatting with Luna, Yuki or Sumi, the app's cats",
+      "Cash, GCash, Maya and bank accounts, for spending or savings",
+      "Log expenses and ask about your money by chatting with a cat",
+      "Insights on spending and how long the money should last",
       "Utang, savings goals and bills coming up",
-      "Works offline, with backup files",
+      "Works offline, with a PIN lock and password-protected backups",
+      "Streaks, and outfits for Luna, Yuki and Sumi, the app's cats",
     ],
-    image: "/images/projects/lys-wide.webp",
-    imageMobile: "/images/projects/lys-phone.webp",
-    github: "https://github.com/vskib/yuki",
-    demo: "https://vskib.github.io/yuki/",
+    image: "/images/projects/loaf-wide.webp",
+    imageMobile: "/images/projects/loaf-phone.webp",
+    github: "https://github.com/vskib/dailyloaf",
+    demo: "https://vskib.github.io/dailyloaf/",
   },
   {
     id: "charrette",
